@@ -1,119 +1,620 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>ChatGPT — AI Tool Details | Nexora AI</title>
-<meta name="description" content="General-purpose AI assistant for brainstorming, explanations, drafting and everyday questions.">
-<meta name="robots" content="index,follow">
+  <title>ChatGPT Review, Features & Pricing | Nexora AI</title>
 
-<link rel="canonical" href="https://nexora-ai-inky-three.vercel.app/tools/chatgpt.html">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta name="description" content="Explore ChatGPT features, use cases, pricing information, advantages and limitations. Read our independent ChatGPT guide on Nexora AI.">
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="ChatGPT | Nexora AI">
-<meta property="og:description" content="General-purpose AI assistant for brainstorming, explanations, drafting and everyday questions.">
-<meta property="og:url" content="https://nexora-ai-inky-three.vercel.app/tools/chatgpt.html">
-<meta property="og:site_name" content="Nexora AI">
+  <meta name="robots" content="index,follow">
 
-<style>
-.tool-page {
-  width: min(900px, calc(100% - 36px));
-  margin: 45px auto 80px;
-}
-.tool-panel {
-  padding: clamp(24px, 5vw, 48px);
-  border-radius: 24px;
-  background: var(--panel, #fff);
-  border: 1px solid var(--border, #e5e7eb);
-  box-shadow: 0 16px 50px rgba(0,0,0,.06);
-}
-.tool-logo-large {
-  width: 70px;
-  height: 70px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  background: var(--surface, #f3f5f4);
-  font-size: 30px;
-  margin-bottom: 22px;
-}
-.tool-panel h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  line-height: 1.15;
-  margin: 14px 0;
-}
-.tool-description {
-  font-size: 1.08rem;
-  line-height: 1.8;
-}
-.tool-information {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 24px 0;
-}
-.tool-information span {
-  padding: 9px 13px;
-  border-radius: 30px;
-  background: var(--surface, #f3f5f4);
-}
-.tool-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-.tool-back {
-  display: inline-block;
-  margin-bottom: 18px;
-}
-.tool-disclaimer {
-  margin-top: 28px;
-  font-size: .9rem;
-  line-height: 1.7;
-  opacity: .75;
-}
-</style>
+  <link rel="canonical" href="https://nexora-ai-inky-three.vercel.app/tools/chatgpt.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ChatGPT Review, Features & Pricing | Nexora AI">
+  <meta property="og:description" content="Discover ChatGPT's features, use cases, pricing and limitations.">
+  <meta property="og:url" content="https://nexora-ai-inky-three.vercel.app/tools/chatgpt.html">
+  <meta property="og:site_name" content="Nexora AI">
+
+  <style>
+    .tool-page {
+      width: min(1000px, calc(100% - 36px));
+      margin: 42px auto 80px;
+    }
+
+    .tool-back {
+      display: inline-block;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    .tool-panel {
+      padding: clamp(22px, 5vw, 48px);
+      border-radius: 24px;
+      background: var(--panel, #fff);
+      border: 1px solid var(--border, #e5e7eb);
+      box-shadow: 0 16px 50px rgba(0,0,0,.06);
+    }
+
+    .tool-hero {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border, #e5e7eb);
+    }
+
+    .tool-logo-large {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: var(--surface, #f3f5f4);
+      font-size: 34px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .tool-eyebrow {
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      opacity: .65;
+      text-transform: uppercase;
+    }
+
+    .tool-panel h1 {
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      line-height: 1.1;
+      margin: 12px 0;
+    }
+
+    .tool-description {
+      max-width: 720px;
+      font-size: 1.08rem;
+      line-height: 1.8;
+      opacity: .85;
+    }
+
+    .tool-information {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .tool-information span {
+      padding: 9px 14px;
+      border-radius: 30px;
+      background: var(--surface, #f3f5f4);
+      font-size: .88rem;
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .tool-section {
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border, #e5e7eb);
+    }
+
+    .tool-section:last-of-type {
+      border-bottom: 0;
+    }
+
+    .tool-section h2 {
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      margin: 0 0 14px;
+    }
+
+    .tool-section > p {
+      line-height: 1.8;
+      opacity: .85;
+    }
+
+    .tool-section h3 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .tool-info-card {
+      padding: 20px;
+      border: 1px solid var(--border, #e5e7eb);
+      border-radius: 16px;
+      background: var(--surface, #f8faf9);
+    }
+
+    .tool-info-card p {
+      margin: 0;
+      line-height: 1.7;
+      font-size: .94rem;
+      opacity: .8;
+    }
+
+    .tool-list {
+      padding-left: 22px;
+      line-height: 1.9;
+    }
+
+    .tool-list li {
+      margin-bottom: 7px;
+    }
+
+    .pricing-note {
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--surface, #f3f5f4);
+      line-height: 1.8;
+      margin-top: 16px;
+    }
+
+    .tool-faq {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--border, #e5e7eb);
+    }
+
+    .tool-faq:last-child {
+      border-bottom: 0;
+    }
+
+    .tool-faq h3 {
+      margin-bottom: 8px;
+    }
+
+    .tool-faq p {
+      line-height: 1.7;
+      margin: 0;
+      opacity: .82;
+    }
+
+    .tool-disclaimer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border, #e5e7eb);
+      font-size: .88rem;
+      line-height: 1.8;
+      opacity: .7;
+    }
+
+    @media (max-width: 650px) {
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-panel {
+        padding: 22px;
+      }
+
+      .tool-actions {
+        flex-direction: column;
+      }
+
+      .tool-actions a {
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 
 <body>
+
 <main class="tool-page">
 
-<a class="tool-back" href="../index.html">← Back to Nexora AI</a>
+  <a class="tool-back" href="../index.html">
+    ← Back to Nexora AI
+  </a>
 
-<article class="tool-panel">
+  <article class="tool-panel">
 
-<div class="tool-logo-large" aria-hidden="true">C</div>
+    <!-- HERO -->
 
-<p>NEXORA AI · AI TOOL DIRECTORY</p>
+    <header class="tool-hero">
 
-<h1>ChatGPT</h1>
+      <div class="tool-logo-large" aria-hidden="true">
+        C
+      </div>
 
-<p class="tool-description">General-purpose AI assistant for brainstorming, explanations, drafting and everyday questions.</p>
+      <p class="tool-eyebrow">
+        Nexora AI · AI Tool Directory
+      </p>
 
-<div class="tool-information">
-<span>Category: Writing</span>
-<span>Provider: OpenAI</span>
-<span>Type: Popular</span>
-</div>
+      <h1>ChatGPT</h1>
 
-<div class="tool-actions">
-<a class="button button-primary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Visit Official Website ↗</a>
-<a class="button button-ghost" href="../index.html#discover">
-Explore More AI Tools
-</a>
-</div>
+      <p class="tool-description">
+        ChatGPT is an AI assistant developed by OpenAI. It can help
+        people write, learn, research, brainstorm, understand
+        complex topics and work through everyday tasks using
+        natural-language conversations.
+      </p>
 
-<p class="tool-disclaimer">
-Nexora AI is an independent discovery directory and is not affiliated
-with this provider. Features, availability and pricing may change.
-Visit the provider's official website for current information.
-</p>
+      <div class="tool-information">
+        <span>Category: Writing & Productivity</span>
+        <span>Provider: OpenAI</span>
+        <span>Type: AI Assistant</span>
+      </div>
 
-</article>
+      <div class="tool-actions">
+
+        <a
+          class="button button-primary"
+          href="https://chatgpt.com/"
+          target="_blank"
+          rel="noopener noreferrer">
+          Visit Official Website ↗
+        </a>
+
+        <a
+          class="button button-ghost"
+          href="https://chatgpt.com/pricing"
+          target="_blank"
+          rel="noopener noreferrer">
+          View Pricing ↗
+        </a>
+
+      </div>
+
+    </header>
+
+    <!-- OVERVIEW -->
+
+    <section class="tool-section">
+
+      <h2>What Is ChatGPT?</h2>
+
+      <p>
+        ChatGPT is a conversational AI product from OpenAI.
+        Users can ask questions, give instructions and work
+        through tasks in a natural conversation.
+      </p>
+
+      <p>
+        It can be useful for students, writers, developers,
+        researchers and people looking for help with everyday
+        information and creative ideas.
+      </p>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="tool-section">
+
+      <h2>Key Features</h2>
+
+      <p>
+        ChatGPT offers a range of capabilities. Available tools
+        and usage limits depend on the plan, account and region.
+      </p>
+
+      <div class="tool-grid">
+
+        <div class="tool-info-card">
+          <h3>✍️ Writing Assistance</h3>
+          <p>
+            Draft emails, improve writing, summarize text and
+            brainstorm ideas.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>📚 Learning & Explanations</h3>
+          <p>
+            Understand difficult concepts, explore subjects
+            and get step-by-step explanations.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>💻 Coding Support</h3>
+          <p>
+            Understand code, explore programming concepts,
+            debug errors and develop project ideas.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>🔎 Web Search</h3>
+          <p>
+            Search for current information and explore
+            source-backed answers when search is available.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>🖼️ Images & Files</h3>
+          <p>
+            Work with supported uploaded files and images.
+            Image generation and analysis availability may vary.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>📊 Data Analysis</h3>
+          <p>
+            Analyze supported spreadsheets and structured
+            data, and create useful summaries or visualizations.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>🎙️ Voice Conversations</h3>
+          <p>
+            Use supported voice features to communicate
+            with ChatGPT by speaking.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>🧠 Research & Reasoning</h3>
+          <p>
+            Explore complex questions, organize information
+            and work through multi-step tasks.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- USE CASES -->
+
+    <section class="tool-section">
+
+      <h2>What Can You Use ChatGPT For?</h2>
+
+      <ul class="tool-list">
+        <li>Learning new topics and understanding difficult concepts.</li>
+        <li>Drafting and improving written content.</li>
+        <li>Practicing languages and exploring vocabulary.</li>
+        <li>Planning projects and organizing ideas.</li>
+        <li>Understanding programming and debugging code.</li>
+        <li>Summarizing supported documents and information.</li>
+        <li>Brainstorming creative ideas and outlines.</li>
+      </ul>
+
+    </section>
+
+    <!-- HOW TO USE -->
+
+    <section class="tool-section">
+
+      <h2>How to Use ChatGPT</h2>
+
+      <ol class="tool-list">
+        <li>Open the official ChatGPT website.</li>
+        <li>Sign in or follow the available account setup process.</li>
+        <li>Enter a question or describe the task you want help with.</li>
+        <li>Read the response and ask follow-up questions if needed.</li>
+        <li>Review important information before relying on it.</li>
+      </ol>
+
+      <div class="tool-actions">
+        <a
+          class="button button-primary"
+          href="https://chatgpt.com/"
+          target="_blank"
+          rel="noopener noreferrer">
+          Try ChatGPT ↗
+        </a>
+      </div>
+
+    </section>
+
+    <!-- PRICING -->
+
+    <section class="tool-section">
+
+      <h2>ChatGPT Pricing</h2>
+
+      <p>
+        ChatGPT offers a free option as well as paid subscription
+        plans. Paid plans can provide expanded access to models
+        and features, depending on the plan.
+      </p>
+
+      <div class="tool-grid">
+
+        <div class="tool-info-card">
+          <h3>Free Plan</h3>
+          <p>
+            Start using ChatGPT without a paid subscription.
+            Usage limits and available features apply.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>Paid Plans</h3>
+          <p>
+            OpenAI offers subscription options for individuals
+            and organizations with different features and limits.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pricing-note">
+        <strong>Pricing information:</strong>
+        Subscription prices, taxes, availability and usage
+        limits can change by country and plan. Check the
+        official pricing page for current details.
+
+        <p>
+          <a
+            href="https://chatgpt.com/pricing"
+            target="_blank"
+            rel="noopener noreferrer">
+            Check Official ChatGPT Pricing ↗
+          </a>
+        </p>
+      </div>
+
+    </section>
+
+    <!-- PROS AND CONS -->
+
+    <section class="tool-section">
+
+      <h2>Advantages & Limitations</h2>
+
+      <div class="tool-grid">
+
+        <div class="tool-info-card">
+          <h3>Advantages</h3>
+          <ul class="tool-list">
+            <li>Easy natural-language interaction.</li>
+            <li>Useful for many different tasks.</li>
+            <li>Can explain topics in different ways.</li>
+            <li>Supports multiple languages.</li>
+            <li>Offers a free way to get started.</li>
+          </ul>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>Limitations</h3>
+          <ul class="tool-list">
+            <li>Some answers can be inaccurate.</li>
+            <li>Usage limits may apply.</li>
+            <li>Some tools require paid access.</li>
+            <li>Features can vary by region.</li>
+            <li>Important facts should be verified.</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="tool-section">
+
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="tool-faq">
+        <h3>1. Is ChatGPT free?</h3>
+        <p>
+          Yes. ChatGPT has a free option. Paid subscriptions
+          are also available with different features and limits.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>2. Who developed ChatGPT?</h3>
+        <p>
+          ChatGPT is developed by OpenAI.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>3. Can ChatGPT help with coding?</h3>
+        <p>
+          Yes. It can explain programming concepts, help
+          understand code and suggest ways to troubleshoot errors.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>4. Can ChatGPT analyze files?</h3>
+        <p>
+          Supported plans and features allow users to upload
+          certain files for summaries, analysis and other tasks.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>5. Is every ChatGPT answer accurate?</h3>
+        <p>
+          No. AI-generated responses can contain mistakes.
+          Verify important information using reliable sources.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>6. Where can I find official information?</h3>
+        <p>
+          Visit the official ChatGPT website and OpenAI Help Center
+          for current product information.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- OFFICIAL RESOURCES -->
+
+    <section class="tool-section">
+
+      <h2>Official Resources</h2>
+
+      <ul class="tool-list">
+        <li>
+          <a href="https://chatgpt.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            ChatGPT Official Website ↗
+          </a>
+        </li>
+
+        <li>
+          <a href="https://chatgpt.com/pricing"
+             target="_blank"
+             rel="noopener noreferrer">
+            ChatGPT Pricing ↗
+          </a>
+        </li>
+
+        <li>
+          <a href="https://help.openai.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            OpenAI Help Center ↗
+          </a>
+        </li>
+
+        <li>
+          <a href="https://openai.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            OpenAI Official Website ↗
+          </a>
+        </li>
+      </ul>
+
+    </section>
+
+    <p class="tool-disclaimer">
+      <strong>Editorial Disclaimer:</strong>
+      Nexora AI is an independent AI tools discovery directory
+      and is not affiliated with, endorsed by or sponsored by
+      OpenAI. Product descriptions are provided for general
+      informational purposes. Features, availability and pricing
+      may change. Always check the provider's official website
+      for the latest information.
+
+    </p>
+
+    <div class="tool-actions">
+      <a class="button button-ghost" href="../index.html#discover">
+        ← Explore More AI Tools
+      </a>
+    </div>
+
+  </article>
+
 </main>
+
 </body>
 </html>
