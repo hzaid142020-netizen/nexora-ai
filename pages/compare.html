@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare AI tools side by side. Explore descriptions, providers, categories and official websites with Nexora AI.">
+  <title>Compare AI Tools | Nexora AI</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f7f9fc;color:#172033}
+    header{background:#fff;border-bottom:1px solid #e5eaf0;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
+    header a{color:#087653;text-decoration:none;font-weight:bold}
+    main{max-width:1100px;margin:45px auto;padding:0 20px}
+    .intro{text-align:center;margin-bottom:35px}
+    .intro h1{font-size:36px;margin-bottom:10px}
+    .intro p{color:#64748b;line-height:1.6}
+    .selectors{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:25px}
+    .selector,.tool-card{background:white;border:1px solid #e5eaf0;border-radius:14px;padding:22px}
+    label{display:block;font-weight:bold;margin-bottom:10px}
+    select{width:100%;padding:13px;border:1px solid #d7dee8;border-radius:8px;font-size:15px;background:white}
+    .comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .tool-card h2{margin-top:0;color:#087653}
+    .tool-card p{line-height:1.65;color:#526174}
+    .detail{padding:13px 0;border-top:1px solid #edf0f4}
+    .detail strong{display:block;margin-bottom:6px;color:#172033}
+    .detail span{color:#64748b;line-height:1.5}
+    .official{display:inline-block;margin-top:12px;background:#087653;color:white;text-decoration:none;padding:11px 17px;border-radius:8px}
+    .pending{font-size:13px;color:#9a6700!important}
+    .notice{margin-top:25px;background:#fff8e8;border:1px solid #f2dfae;padding:15px;border-radius:10px;color:#775716;line-height:1.6}
+    footer{text-align:center;padding:30px;color:#64748b}
+    @media(max-width:650px){.selectors,.comparison{grid-template-columns:1fr}.intro h1{font-size:29px}main{margin:28px auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">NEXORA AI</a>
+    <a href="../index.html">Back to Directory</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Compare AI Tools</h1>
+      <p>Choose two AI tools and explore their available information side by side.</p>
+    </section>
+
+    <section class="selectors">
+      <div class="selector">
+        <label for="toolOne">First AI Tool</label>
+        <select id="toolOne"></select>
+      </div>
+      <div class="selector">
+        <label for="toolTwo">Second AI Tool</label>
+        <select id="toolTwo"></select>
+      </div>
+    </section>
+
+    <section class="comparison" id="comparison"></section>
+
+    <div class="notice">
+      <strong>Information note:</strong> Pricing and detailed feature comparisons are being verified against official provider sources. They will be added only after verification.
+    </div>
+  </main>
+
+  <footer>© <span id="year"></span> Nexora AI. All rights reserved.</footer>
+
+  <script src="../assets/data.js"></script>
+  <script>
+    const tools = window.NEXORA_TOOLS || [];
+    const first = document.getElementById("toolOne");
+    const second = document.getElementById("toolTwo");
+    const comparison = document.getElementById("comparison");
+
+    function fillOptions(select) {
+      tools.forEach(tool => {
+        const option = document.createElement("option");
+        option.value = tool.id;
+        option.textContent = tool.name;
+        select.appendChild(option);
+      });
+    }
+
+    function makeCard(tool) {
+      const card = document.createElement("article");
+      card.className = "tool-card";
+
+      const heading = document.createElement("h2");
+      heading.textContent = tool.name;
+
+      const description = document.createElement("p");
+      description.textContent = tool.description || "Description not available.";
+
+      const details = [
+        ["Category", tool.category || "Not available"],
+        ["Provider", tool.provider || "Not available"],
+        ["Pricing", "Awaiting official verification"],
+        ["Detailed features", "Awaiting official verification"]
+      ];
+
+      card.append(heading, description);
+
+      details.forEach(([label, value]) => {
+        const row = document.createElement("div");
+        row.className = "detail";
+
+        const strong = document.createElement("strong");
+        strong.textContent = label;
+
+        const span = document.createElement("span");
+        span.textContent = value;
+
+        if (label === "Pricing" || label === "Detailed features") {
+          span.className = "pending";
+        }
+
+        row.append(strong, span);
+        card.appendChild(row);
+      });
+
+      if (tool.url) {
+        const link = document.createElement("a");
+        link.className = "official";
+        link.href = tool.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Visit Official Website";
+        card.appendChild(link);
+      }
+
+      return card;
+    }
+
+    function renderComparison() {
+      const one = tools.find(tool => tool.id === first.value);
+      const two = tools.find(tool => tool.id === second.value);
+
+      comparison.replaceChildren();
+
+      if (one) comparison.appendChild(makeCard(one));
+      if (two) comparison.appendChild(makeCard(two));
+    }
+
+    if (tools.length) {
+      fillOptions(first);
+      fillOptions(second);
+
+      first.value = tools[0].id;
+      second.value = tools.find(tool => tool.id === "claude")?.id || tools[1]?.id || tools[0].id;
+
+      first.addEventListener("change", renderComparison);
+      second.addEventListener("change", renderComparison);
+      renderComparison();
+    } else {
+      comparison.textContent = "AI tools could not be loaded. Please check the data file.";
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url><loc>https://nexora-ai-inky-three.vercel.app/</loc></url>
@@ -34,4 +34,5 @@
   <url><loc>https://nexora-ai-inky-three.vercel.app/tools/elevenlabs.html</loc></url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/tools/suno.html</loc></url>
 
-</urlset>
+<url><loc>https://nexora-ai-inky-three.vercel.app/pages/compare.html</loc></url></urlset>
+
