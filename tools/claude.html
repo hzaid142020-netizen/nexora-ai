@@ -1,119 +1,662 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Claude — AI Tool Details | Nexora AI</title>
-<meta name="description" content="AI assistant for thoughtful writing, analysis, summarization and working with documents.">
-<meta name="robots" content="index,follow">
+  <title>Claude AI Review, Features & Pricing | Nexora AI</title>
 
-<link rel="canonical" href="https://nexora-ai-inky-three.vercel.app/tools/claude.html">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta name="description" content="Explore Claude AI by Anthropic. Discover its features, writing and coding capabilities, Projects, Artifacts, advantages and pricing information.">
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="Claude | Nexora AI">
-<meta property="og:description" content="AI assistant for thoughtful writing, analysis, summarization and working with documents.">
-<meta property="og:url" content="https://nexora-ai-inky-three.vercel.app/tools/claude.html">
-<meta property="og:site_name" content="Nexora AI">
+  <meta name="robots" content="index,follow">
 
-<style>
-.tool-page {
-  width: min(900px, calc(100% - 36px));
-  margin: 45px auto 80px;
-}
-.tool-panel {
-  padding: clamp(24px, 5vw, 48px);
-  border-radius: 24px;
-  background: var(--panel, #fff);
-  border: 1px solid var(--border, #e5e7eb);
-  box-shadow: 0 16px 50px rgba(0,0,0,.06);
-}
-.tool-logo-large {
-  width: 70px;
-  height: 70px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  background: var(--surface, #f3f5f4);
-  font-size: 30px;
-  margin-bottom: 22px;
-}
-.tool-panel h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  line-height: 1.15;
-  margin: 14px 0;
-}
-.tool-description {
-  font-size: 1.08rem;
-  line-height: 1.8;
-}
-.tool-information {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 24px 0;
-}
-.tool-information span {
-  padding: 9px 13px;
-  border-radius: 30px;
-  background: var(--surface, #f3f5f4);
-}
-.tool-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-.tool-back {
-  display: inline-block;
-  margin-bottom: 18px;
-}
-.tool-disclaimer {
-  margin-top: 28px;
-  font-size: .9rem;
-  line-height: 1.7;
-  opacity: .75;
-}
-</style>
+  <link rel="canonical" href="https://nexora-ai-inky-three.vercel.app/tools/claude.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude AI Review, Features & Pricing | Nexora AI">
+  <meta property="og:description" content="Explore Claude AI features, use cases, pricing and limitations.">
+  <meta property="og:url" content="https://nexora-ai-inky-three.vercel.app/tools/claude.html">
+  <meta property="og:site_name" content="Nexora AI">
+
+  <style>
+    .tool-page {
+      width: min(1000px, calc(100% - 36px));
+      margin: 42px auto 80px;
+    }
+
+    .tool-back {
+      display: inline-block;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    .tool-panel {
+      padding: clamp(22px, 5vw, 48px);
+      border-radius: 24px;
+      background: var(--panel, #fff);
+      border: 1px solid var(--border, #e5e7eb);
+      box-shadow: 0 16px 50px rgba(0,0,0,.06);
+    }
+
+    .tool-hero {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border, #e5e7eb);
+    }
+
+    .tool-logo-large {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: var(--surface, #f3f5f4);
+      font-size: 29px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .tool-eyebrow {
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      opacity: .65;
+      text-transform: uppercase;
+    }
+
+    .tool-panel h1 {
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      line-height: 1.1;
+      margin: 12px 0;
+    }
+
+    .tool-description {
+      max-width: 720px;
+      font-size: 1.08rem;
+      line-height: 1.8;
+      opacity: .85;
+    }
+
+    .tool-information {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .tool-information span {
+      padding: 9px 14px;
+      border-radius: 30px;
+      background: var(--surface, #f3f5f4);
+      font-size: .88rem;
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .tool-section {
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border, #e5e7eb);
+    }
+
+    .tool-section:last-of-type {
+      border-bottom: 0;
+    }
+
+    .tool-section h2 {
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      margin: 0 0 14px;
+    }
+
+    .tool-section > p {
+      line-height: 1.8;
+      opacity: .85;
+    }
+
+    .tool-section h3 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .tool-info-card {
+      padding: 20px;
+      border: 1px solid var(--border, #e5e7eb);
+      border-radius: 16px;
+      background: var(--surface, #f8faf9);
+    }
+
+    .tool-info-card p {
+      margin: 0;
+      line-height: 1.7;
+      font-size: .94rem;
+      opacity: .8;
+    }
+
+    .tool-list {
+      padding-left: 22px;
+      line-height: 1.9;
+    }
+
+    .tool-list li {
+      margin-bottom: 7px;
+    }
+
+    .pricing-note {
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--surface, #f3f5f4);
+      line-height: 1.8;
+      margin-top: 16px;
+    }
+
+    .tool-faq {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--border, #e5e7eb);
+    }
+
+    .tool-faq:last-child {
+      border-bottom: 0;
+    }
+
+    .tool-faq h3 {
+      margin-bottom: 8px;
+    }
+
+    .tool-faq p {
+      line-height: 1.7;
+      margin: 0;
+      opacity: .82;
+    }
+
+    .tool-disclaimer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border, #e5e7eb);
+      font-size: .88rem;
+      line-height: 1.8;
+      opacity: .7;
+    }
+
+    @media (max-width: 650px) {
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-panel {
+        padding: 22px;
+      }
+
+      .tool-actions {
+        flex-direction: column;
+      }
+
+      .tool-actions a {
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 
 <body>
+
 <main class="tool-page">
 
-<a class="tool-back" href="../index.html">← Back to Nexora AI</a>
+  <a class="tool-back" href="../index.html">
+    ← Back to Nexora AI
+  </a>
 
-<article class="tool-panel">
+  <article class="tool-panel">
 
-<div class="tool-logo-large" aria-hidden="true">Cl</div>
+    <!-- HERO -->
 
-<p>NEXORA AI · AI TOOL DIRECTORY</p>
+    <header class="tool-hero">
 
-<h1>Claude</h1>
+      <div class="tool-logo-large" aria-hidden="true">
+        Cl
+      </div>
 
-<p class="tool-description">AI assistant for thoughtful writing, analysis, summarization and working with documents.</p>
+      <p class="tool-eyebrow">
+        Nexora AI · AI Tool Directory
+      </p>
 
-<div class="tool-information">
-<span>Category: Writing</span>
-<span>Provider: Anthropic</span>
-<span>Type: Featured</span>
-</div>
+      <h1>Claude AI</h1>
 
-<div class="tool-actions">
-<a class="button button-primary" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Visit Official Website ↗</a>
-<a class="button button-ghost" href="../index.html#discover">
-Explore More AI Tools
-</a>
-</div>
+      <p class="tool-description">
+        Claude is an AI assistant developed by Anthropic.
+        It helps users write, analyze information, understand
+        complex topics, work with documents and explore
+        programming ideas through natural-language conversations.
+      </p>
 
-<p class="tool-disclaimer">
-Nexora AI is an independent discovery directory and is not affiliated
-with this provider. Features, availability and pricing may change.
-Visit the provider's official website for current information.
-</p>
+      <div class="tool-information">
+        <span>Category: Writing & Research</span>
+        <span>Provider: Anthropic</span>
+        <span>Type: AI Assistant</span>
+      </div>
 
-</article>
+      <div class="tool-actions">
+
+        <a
+          class="button button-primary"
+          href="https://claude.ai/"
+          target="_blank"
+          rel="noopener noreferrer">
+          Visit Official Website ↗
+        </a>
+
+        <a
+          class="button button-ghost"
+          href="https://claude.com/pricing"
+          target="_blank"
+          rel="noopener noreferrer">
+          View Pricing ↗
+        </a>
+
+      </div>
+
+    </header>
+
+    <!-- OVERVIEW -->
+
+    <section class="tool-section">
+
+      <h2>What Is Claude?</h2>
+
+      <p>
+        Claude is a family of AI models and an AI assistant
+        created by Anthropic. People can interact with Claude
+        by asking questions, providing instructions and sharing
+        supported files.
+      </p>
+
+      <p>
+        It can help with writing, summarization, analysis,
+        brainstorming, programming and many other knowledge
+        tasks. It is designed to support human work rather
+        than replace independent thinking and verification.
+      </p>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="tool-section">
+
+      <h2>Key Features</h2>
+
+      <p>
+        Claude provides several tools for learning, creating
+        content and working with information. Availability
+        can depend on the plan and region.
+      </p>
+
+      <div class="tool-grid">
+
+        <div class="tool-info-card">
+          <h3>✍️ Writing & Editing</h3>
+          <p>
+            Draft articles, improve sentences, organize ideas,
+            rewrite content and create structured documents.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>📄 Document Analysis</h3>
+          <p>
+            Work with supported documents and files to extract
+            information, summarize content and explore details.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>💻 Coding Assistance</h3>
+          <p>
+            Understand programming concepts, generate code,
+            review snippets and explore debugging approaches.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>🧩 Projects</h3>
+          <p>
+            Organize related conversations and reference
+            materials in dedicated project workspaces.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>🎨 Artifacts</h3>
+          <p>
+            Create and work with interactive content,
+            documents, code and visual project outputs.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>🔎 Web Search</h3>
+          <p>
+            Use supported web search capabilities to explore
+            current information and source-backed results.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>📊 Data & Analysis</h3>
+          <p>
+            Work with supported data and use available
+            analysis capabilities to understand information.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>🧠 Extended Thinking</h3>
+          <p>
+            Supported models can work through more complex
+            questions and multi-step reasoning tasks.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- USE CASES -->
+
+    <section class="tool-section">
+
+      <h2>What Can You Use Claude For?</h2>
+
+      <ul class="tool-list">
+        <li>Writing, editing and organizing documents.</li>
+        <li>Summarizing supported reports and long documents.</li>
+        <li>Learning programming and understanding code.</li>
+        <li>Brainstorming ideas for personal projects.</li>
+        <li>Exploring research topics and organizing findings.</li>
+        <li>Creating structured plans and outlines.</li>
+        <li>Understanding complex subjects through explanations.</li>
+        <li>Developing content and interactive project ideas.</li>
+      </ul>
+
+    </section>
+
+    <!-- HOW TO USE -->
+
+    <section class="tool-section">
+
+      <h2>How to Use Claude</h2>
+
+      <ol class="tool-list">
+        <li>Open the official Claude website.</li>
+        <li>Follow the available account registration or sign-in process.</li>
+        <li>Enter a clear question or describe your task.</li>
+        <li>Provide relevant context or supported files if needed.</li>
+        <li>Review the response and ask follow-up questions.</li>
+        <li>Verify important facts using reliable sources.</li>
+      </ol>
+
+      <div class="tool-actions">
+        <a
+          class="button button-primary"
+          href="https://claude.ai/"
+          target="_blank"
+          rel="noopener noreferrer">
+          Try Claude ↗
+        </a>
+      </div>
+
+    </section>
+
+    <!-- PRICING -->
+
+    <section class="tool-section">
+
+      <h2>Claude Pricing</h2>
+
+      <p>
+        Anthropic offers different Claude plans for individual
+        users and organizations. The available features,
+        usage limits and prices vary between plans.
+      </p>
+
+      <div class="tool-grid">
+
+        <div class="tool-info-card">
+          <h3>Free Plan</h3>
+          <p>
+            Provides access to Claude without a paid
+            subscription, subject to usage limits and
+            feature availability.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>Pro Plan</h3>
+          <p>
+            A paid individual plan that provides increased
+            usage and access to additional capabilities.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>Max Plan</h3>
+          <p>
+            Offers higher usage allowances and additional
+            benefits for people with more demanding workloads.
+          </p>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>Team & Enterprise</h3>
+          <p>
+            Organization-focused options with collaboration,
+            administration and business features.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pricing-note">
+        <strong>Important pricing information:</strong>
+
+        Plan prices, billing options, taxes, availability
+        and usage limits can change. Some subscriptions
+        may not be available in every country.
+
+        <p>
+          <a
+            href="https://claude.com/pricing"
+            target="_blank"
+            rel="noopener noreferrer">
+            Check Official Claude Pricing ↗
+          </a>
+        </p>
+      </div>
+
+    </section>
+
+    <!-- PROS AND CONS -->
+
+    <section class="tool-section">
+
+      <h2>Advantages & Limitations</h2>
+
+      <div class="tool-grid">
+
+        <div class="tool-info-card">
+          <h3>Advantages</h3>
+
+          <ul class="tool-list">
+            <li>Useful for writing and editing tasks.</li>
+            <li>Supports document-based workflows.</li>
+            <li>Can assist with programming concepts.</li>
+            <li>Offers Projects and Artifacts.</li>
+            <li>Provides a free option to get started.</li>
+          </ul>
+        </div>
+
+        <div class="tool-info-card">
+          <h3>Limitations</h3>
+
+          <ul class="tool-list">
+            <li>AI responses can contain mistakes.</li>
+            <li>Free usage limits may apply.</li>
+            <li>Some capabilities require paid plans.</li>
+            <li>Availability can vary by country.</li>
+            <li>Important outputs need human review.</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="tool-section">
+
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="tool-faq">
+        <h3>1. What is Claude AI?</h3>
+        <p>
+          Claude is an AI assistant and model family
+          developed by Anthropic.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>2. Is Claude free to use?</h3>
+        <p>
+          Yes. Anthropic offers a free option, with usage
+          limits. Paid plans are also available.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>3. Can Claude help with programming?</h3>
+        <p>
+          Yes. Claude can explain programming concepts,
+          generate code and help users understand errors.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>4. What are Claude Artifacts?</h3>
+        <p>
+          Artifacts provide a workspace for creating and
+          viewing certain outputs, such as code,
+          documents and interactive content.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>5. What are Claude Projects?</h3>
+        <p>
+          Projects help users organize related chats
+          and reference materials in one workspace.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>6. Is Claude always accurate?</h3>
+        <p>
+          No. Claude can make mistakes or provide
+          incomplete information. Verify important
+          answers independently.
+        </p>
+      </div>
+
+      <div class="tool-faq">
+        <h3>7. Who developed Claude?</h3>
+        <p>
+          Claude is developed by Anthropic.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- OFFICIAL RESOURCES -->
+
+    <section class="tool-section">
+
+      <h2>Official Resources</h2>
+
+      <ul class="tool-list">
+
+        <li>
+          <a
+            href="https://claude.ai/"
+            target="_blank"
+            rel="noopener noreferrer">
+            Claude Official Website ↗
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://claude.com/pricing"
+            target="_blank"
+            rel="noopener noreferrer">
+            Claude Pricing ↗
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://support.claude.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+            Claude Help Center ↗
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://www.anthropic.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+            Anthropic Official Website ↗
+          </a>
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- DISCLAIMER -->
+
+    <p class="tool-disclaimer">
+      <strong>Editorial Disclaimer:</strong>
+      Nexora AI is an independent AI tools discovery directory
+      and is not affiliated with, endorsed by or sponsored by
+      Anthropic. Product descriptions are provided for general
+      informational purposes. Features, availability and pricing
+      may change. Always check the provider's official website
+      for the latest information.
+    </p>
+
+    <div class="tool-actions">
+      <a class="button button-ghost" href="../index.html#discover">
+        ← Explore More AI Tools
+      </a>
+    </div>
+
+  </article>
+
 </main>
+
 </body>
 </html>
