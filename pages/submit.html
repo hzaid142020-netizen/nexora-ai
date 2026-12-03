@@ -1,0 +1,160 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Suggest an AI Tool | Nexora AI</title>
+  <meta name="description" content="Suggest an AI tool for Nexora AI and help our community discover useful AI products.">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">N</span>
+        <span>Nexora<span class="brand-accent">AI</span></span>
+      </a>
+
+      <nav class="main-nav" style="display:flex">
+        <a href="../index.html#discover">Discover</a>
+        <a href="../index.html#categories">Categories</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="button button-small button-primary" href="../index.html">
+          Back to home ↗
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="page-shell container">
+    <article class="page-panel">
+
+      <div class="section-kicker">SHARE A DISCOVERY</div>
+
+      <h1>Suggest an AI Tool</h1>
+
+      <p>
+        Know an AI product that could help the community?
+        Share its details below. This demo form prepares an
+        email on your device; it does not submit to a server.
+      </p>
+
+      <form class="form-grid" id="suggestForm">
+
+        <label>
+          Tool name
+          <input
+            name="tool"
+            required
+            maxlength="100"
+            placeholder="e.g. Example AI"
+          >
+        </label>
+
+        <label>
+          Official website
+          <input
+            name="url"
+            type="url"
+            required
+            placeholder="https://example.com"
+          >
+        </label>
+
+        <label>
+          Category
+          <input
+            name="category"
+            required
+            placeholder="Writing, Design, Coding..."
+          >
+        </label>
+
+        <label>
+          Why should we list it?
+          <textarea
+            name="reason"
+            required
+            maxlength="1000"
+            placeholder="Tell us what makes this tool useful."
+          ></textarea>
+        </label>
+
+        <button class="button button-primary" type="submit">
+          Prepare suggestion email ↗
+        </button>
+
+        <div class="form-success" id="formSuccess">
+          Your email draft is ready in your email app.
+        </div>
+
+        <p class="form-note">
+          This form uses your device's email application.
+          Your suggestion is not automatically sent to our server.
+        </p>
+
+      </form>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+
+      <span>© <span id="year"></span> Nexora AI</span>
+
+      <a href="../index.html">Return to home</a>
+
+    </div>
+  </footer>
+
+  <script>
+    // Replace this with your real Gmail address
+    const CONTACT_EMAIL = "hzaid142020@gmail.com";
+
+    document
+      .getElementById("suggestForm")
+      .addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const data = new FormData(this);
+
+        const subject = encodeURIComponent(
+          "Nexora AI tool suggestion: " + data.get("tool")
+        );
+
+        const body = encodeURIComponent(
+          "Tool: " + data.get("tool") +
+          "\nWebsite: " + data.get("url") +
+          "\nCategory: " + data.get("category") +
+          "\nReason: " + data.get("reason")
+        );
+
+        document
+          .getElementById("formSuccess")
+          .classList.add("show");
+
+        window.location.href =
+          "mailto:" + CONTACT_EMAIL +
+          "?subject=" + subject +
+          "&body=" + body;
+
+      });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
