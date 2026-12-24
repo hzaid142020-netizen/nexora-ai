@@ -88,6 +88,18 @@ for (const tool of tools) {
 const pageFiles = fs.existsSync(pagesDir) ? fs.readdirSync(pagesDir).filter(x => x.endsWith(".html")).sort() : [];
 for (const file of pageFiles) auditHtml(path.join(pagesDir, file), SITE + "/pages/" + file, "pages/" + file);
 auditHtml(path.join(ROOT, "index.html"), SITE + "/", "index.html");
+const errorPagePath = path.join(ROOT, "404.html");
+if (!fs.existsSync(errorPagePath)) errors.push("Missing custom 404.html page");
+else {
+  const errorPage = readText(errorPagePath);
+  if (!/<title>[^<]*Page Not Found[^<]*<\/title>/i.test(errorPage)) errors.push("Custom 404 page is missing its title");
+  if (!/<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(errorPage)) errors.push("Custom 404 page should use noindex,follow");
+  if (!errorPage.includes("/assets/style.css") || !errorPage.includes("/favicon.svg")) errors.push("Custom 404 page is missing shared assets");
+  if (/<a\b[^>]*target=["']_blank["'][^>]*>/i.test(errorPage)) warnings.push("Review external target=_blank links on 404.html");
+  if (checkedFiles.includes("404.html")) errors.push("Unexpected duplicate audit entry for 404.html");
+  checkedFiles.push("404.html");
+}
+
 if (!fs.existsSync(sitemapPath)) errors.push("Missing sitemap.xml");
 else {
   const sitemap = readText(sitemapPath);
