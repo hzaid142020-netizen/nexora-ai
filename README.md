@@ -24,6 +24,7 @@ https://nexora-ai-inky-three.vercel.app/
 
 ## Project structure
 - `index.html` — homepage and AI tool directory
+- `404.html` — branded not-found page
 - `assets/style.css` — site styling and responsive layouts
 - `assets/data.js` — directory data for the 24 tools
 - `assets/app.js` — search, categories, sorting and favourites
