@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#080b14">
+  <title>Page Not Found | Nexora AI</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    .error-page{min-height:100vh;display:grid;place-items:center;padding:32px 20px;text-align:center}
+    .error-card{width:min(680px,100%);padding:clamp(28px,6vw,58px);border:1px solid var(--line);border-radius:26px;background:rgba(16,22,37,.82);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+    .error-code{font:700 clamp(76px,18vw,140px)/.95 'Space Grotesk',sans-serif;letter-spacing:-8px;background:linear-gradient(110deg,#a78bfa,#55d6c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .error-card h1{font:600 clamp(26px,5vw,38px)/1.2 'Space Grotesk',sans-serif;margin:22px 0 12px}
+    .error-card p{max-width:470px;margin:0 auto;color:var(--muted);line-height:1.8}
+    .error-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .error-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:13px}
+    .error-links a{color:var(--accent2)}
+  </style>
+</head>
+<body>
+  <main class="error-page">
+    <section class="error-card" aria-labelledby="error-title">
+      <a class="brand" href="/" aria-label="Nexora AI home"><span class="brand-mark">N</span><span>Nexora<span class="brand-accent">AI</span></span></a>
+      <div class="error-code" aria-hidden="true">404</div>
+      <h1 id="error-title">This page is off the map.</h1>
+      <p>The link may be outdated, or the page may have moved. You can return to the directory or use the tool finder to discover something useful.</p>
+      <div class="error-actions">
+        <a class="button button-primary" href="/">Back to homepage ↗</a>
+        <a class="button button-ghost" href="/pages/tool-finder.html">Find an AI tool ↗</a>
+      </div>
+      <nav class="error-links" aria-label="Helpful pages">
+        <a href="/pages/start-here.html">Start Here</a>
+        <a href="/pages/compare.html">Compare AI</a>
+        <a href="/pages/guides.html">AI Guides</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
