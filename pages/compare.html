@@ -1,17 +1,18 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare AI tools, pricing, free plans and features side by side with Nexora AI.">
+<meta name="description" content="Compare 24 AI tools side by side. Check free plans, verified pricing, billing options and official provider sources with Nexora AI.">
 <meta name="theme-color" content="#080b14">
 <title>AI Tools Comparison | Nexora AI</title>
 <style>
-:root{--bg:#080b14;--panel:#111827;--line:#263247;--text:#f4f7fb;--muted:#9ba9bd;--green:#28d6a0;--blue:#7c9cff}
+:root{--bg:#080b14;--panel:#111827;--line:#263247;--text:#f4f7fb;--muted:#9ba9bd;--green:#28d6a0;--blue:#7c9cff;--amber:#f4c66a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
 header{padding:20px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
 .brand{font-weight:800;font-size:20px;color:white}
 main{max-width:1120px;margin:55px auto;padding:0 22px}
 .hero{text-align:center;margin-bottom:38px}
@@ -26,9 +27,10 @@ select{width:100%;padding:14px;background:#080f1c;color:white;border:1px solid v
 .tool-card h2{font-size:25px;margin:0 0 8px}
 .category{color:var(--green);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
 .description{color:var(--muted);line-height:1.65;min-height:55px}
-.price{font-size:27px;font-weight:800;margin:15px 0 5px}
+.price{font-size:25px;font-weight:800;margin:15px 0 7px}
 .price small{font-size:13px;color:var(--muted);font-weight:400}
 .tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#12392f;color:#6ef0bf;font-size:12px}
+.tag.pending{background:#3b3018;color:#f5d58a}
 .detail{border-top:1px solid var(--line);padding:14px 0}
 .detail strong{display:block;margin-bottom:6px;font-size:13px}
 .detail span{font-size:14px;color:var(--muted);line-height:1.6}
@@ -36,6 +38,7 @@ select{width:100%;padding:14px;background:#080f1c;color:white;border:1px solid v
 .btn{display:inline-block;padding:11px 15px;border-radius:8px;background:var(--green);color:#07130f;font-size:13px;font-weight:800}
 .btn.secondary{background:#202c40;color:white}
 .notice{margin-top:24px;padding:17px;border:1px solid #69552a;background:#292213;border-radius:12px;color:#e8d49c;line-height:1.7;font-size:13px}
+.research{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6}
 footer{text-align:center;padding:35px;color:var(--muted);font-size:13px}
 @media(max-width:680px){.selectors,.comparison{grid-template-columns:1fr}main{margin:35px auto}.description{min-height:0}}
 </style>
@@ -49,82 +52,51 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:13px}
 <section class="hero">
 <div class="kicker">SMARTER AI DECISIONS</div>
 <h1>Compare AI Tools</h1>
-<p>Compare pricing, free plans and key capabilities before choosing your next AI tool.</p>
+<p>Compare free plans, pricing and key capabilities before choosing your next AI tool.</p>
 </section>
-
 <section class="selectors">
-<div class="panel">
-<label for="toolOne">FIRST AI TOOL</label>
-<select id="toolOne"></select>
-</div>
-<div class="panel">
-<label for="toolTwo">SECOND AI TOOL</label>
-<select id="toolTwo"></select>
-</div>
+<div class="panel"><label for="toolOne">FIRST AI TOOL</label><select id="toolOne"></select></div>
+<div class="panel"><label for="toolTwo">SECOND AI TOOL</label><select id="toolTwo"></select></div>
 </section>
-
-<section class="comparison" id="comparison"></section>
-
+<section class="comparison" id="comparison" aria-live="polite"></section>
 <div class="notice">
-<strong>Pricing transparency:</strong> Prices are displayed in USD and may vary by country, taxes, billing period and promotional offers. Annual-billing prices are identified separately. Information for tools not yet verified against official sources is marked accordingly. Always confirm the final price on the provider's website.
-<br><br>
-Last research update: December 24, 2026.
+<strong>Pricing transparency:</strong> Prices are shown in USD and are based on official provider pages where available. Annual-billing equivalents are identified separately from month-to-month prices. Some providers vary prices by country, tax, platform, currency, account type or promotion. “Verification pending” means Nexora AI has not confirmed a current public price; it does not mean the tool is free.
+<div class="research">Last checked: December 24, 2026. Always confirm the final price and regional availability on the provider’s own website before subscribing.</div>
 </div>
 </main>
 <footer>© <span id="year"></span> Nexora AI · Independent AI tools directory</footer>
-
 <script src="../assets/data.js"></script>
 <script>
 const verified = {
- chatgpt:{
- free:"Yes — Free plan available",
- price:"Plus: $20/month",
- extra:"Go: $8/month (US). Pro starts at $100/month (US).",
- features:"General AI assistant, writing, research, file analysis, image generation and coding assistance.",
- source:"https://chatgpt.com/pricing/"
- },
- claude:{
- free:"Yes — Free plan available",
- price:"Pro: $20/month",
- extra:"Pro: $17/month equivalent with annual billing ($200 billed upfront). Max starts at $100/month.",
- features:"AI assistant, writing, document analysis, coding, web search and Artifacts.",
- source:"https://claude.com/pricing"
- },
- grammarly:{
- free:"Yes — Free plan available",
- price:"Pro: $30/month",
- extra:"Annual billing: $144/year ($12/month equivalent).",
- features:"Writing assistance, grammar improvements, tone adjustments and AI writing support.",
- source:"https://www.grammarly.com/plans"
- },
- jasper:{
- free:"7-day Pro trial; ongoing free plan not confirmed",
- price:"Pro: $69/month",
- extra:"Annual billing: $59/month equivalent. Business pricing is custom.",
- features:"Marketing content creation, brand voice, content workflows and AI marketing agents.",
- source:"https://www.jasper.ai/pricing"
- },
- canva:{
- free:"Yes — Free plan available",
- price:"Pro: $18/month",
- extra:"Business: $25/person/month. Promotional discounts may apply.",
- features:"Graphic design, templates, image editing, AI design tools and content creation.",
- source:"https://www.canva.com/pricing/"
- },
- "adobe-firefly":{
- free:"Yes — limited free daily generations",
- price:"Standard: $9.99/month",
- extra:"Pro: $19.99/month. Higher plans are available.",
- features:"AI image and video generation, generative editing, audio tools and creative workflows.",
- source:"https://www.adobe.com/products/firefly/plans.html"
- }
+ chatgpt:{free:"Yes — Free plan available.",price:"Plus: $20/month.",extra:"Go: $8/month (US). Pro: from $100/month (US). Regional availability and prices can differ.",features:"General AI assistant, writing, research, file analysis, image generation and coding assistance.",source:"https://chatgpt.com/pricing/",status:"verified"},
+ claude:{free:"Yes — Free plan available.",price:"Pro: $20/month.",extra:"Annual billing: $200/year ($17/month equivalent). Higher Max tiers are available.",features:"AI assistant, writing, document analysis, coding, web search and Artifacts.",source:"https://claude.com/pricing",status:"verified"},
+ grammarly:{free:"Yes — Free plan available.",price:"Pro: $30/month month-to-month.",extra:"Annual billing: $144/year ($12/month equivalent).",features:"Writing assistance, grammar improvements, tone adjustments and AI writing support.",source:"https://www.grammarly.com/plans",status:"verified"},
+ jasper:{free:"7-day Pro trial; no ongoing free plan confirmed.",price:"Pro: $69/month per seat.",extra:"Annual billing: $59/month equivalent. Business pricing is custom.",features:"Marketing content creation, brand voice, content workflows and AI marketing agents.",source:"https://www.jasper.ai/pricing",status:"verified"},
+ canva:{free:"Yes — Free plan available.",price:"Pro: $18/month.",extra:"Annual billing: $144/year ($12/month equivalent). Business: $25/person/month. US prices; promotions may apply.",features:"Graphic design, templates, image editing, AI design tools and content creation.",source:"https://www.canva.com/pricing/",status:"verified"},
+ "adobe-firefly":{free:"Yes — limited free daily generations.",price:"Standard: $9.99/month.",extra:"Pro: $19.99/month. Higher plans are available.",features:"AI image and video generation, generative editing, audio tools and creative workflows.",source:"https://www.adobe.com/products/firefly/plans.html",status:"verified"},
+ midjourney:{free:"No standard free plan listed on the official pricing page.",price:"Basic: $10/month.",extra:"Annual billing: $96/year ($8/month equivalent). Standard $30, Pro $60 and Mega $120 month-to-month.",features:"AI image generation, image editing and video generation.",source:"https://www.midjourney.com/pricing",status:"verified"},
+ "leonardo-ai":{free:"Yes — Free plan with 150 fast tokens/day.",price:"Essential: $12/month.",extra:"Premium: $30/month; Ultimate: $60/month. Taxes may apply.",features:"AI image, video and design generation with model and token-based plans.",source:"https://leonardo.ai/pricing",status:"verified"},
+ "github-copilot":{free:"Yes — Free plan available with usage limits.",price:"Pro: $10/month per user.",extra:"Pro+: $39/month; Max: $100/month. Verified students may qualify for a free student plan.",features:"Code completion, chat, coding agents, code review and IDE integrations.",source:"https://github.com/features/copilot/plans",status:"verified"},
+ cursor:{free:"Free plan listed; usage is limited.",price:"Paid plan pricing: verification pending.",extra:"Check the official pricing page for current plan names, limits and regional pricing.",features:"AI-assisted code editor, codebase understanding and agent workflows.",source:"https://cursor.com/pricing",status:"pending"},
+ replit:{free:"A limited Free Mode is described; the former Starter plan is no longer available to new builders.",price:"Core: $20/month.",extra:"Annual billing: $18/month equivalent. Pro: $100/month or $90/month billed annually.",features:"Browser-based development, AI-assisted app building, hosting and collaborative coding.",source:"https://replit.com/pricing",status:"verified"},
+ perplexity:{free:"Yes — Standard (Free) plan available.",price:"Pro: $17/month when billed annually.",extra:"Monthly month-to-month price and regional offers should be checked at checkout.",features:"AI-powered search, sourced answers, research and access to advanced models.",source:"https://www.perplexity.ai/pro",status:"verified"},
+ elicit:{free:"Yes — Basic plan available.",price:"Plus: $11/user/month.",extra:"Plus is billed annually at $132/year. Pro: $39/user/month billed annually at $468/year.",features:"Academic paper search, summaries, research reports and systematic review workflows.",source:"https://elicit.com/pricing",status:"verified"},
+ consensus:{free:"Yes — Free tier available.",price:"Pro: $20/month.",extra:"Annual billing: $144/year ($12/month equivalent).",features:"Search and synthesize scientific research papers with evidence-linked answers.",source:"https://help.consensus.app/en/articles/10087865-subscription-plans",status:"verified"},
+ "notion-ai":{free:"Notion Free plan available; AI features may be limited to trial access depending on plan.",price:"Notion plan and AI pricing: verification pending.",extra:"Confirm whether AI is included or separately billed for the selected workspace and region.",features:"AI-assisted writing, notes, workspace search and knowledge management.",source:"https://www.notion.com/pricing",status:"pending"},
+ zapier:{free:"Yes — Free forever plan with 100 tasks/month.",price:"Professional: from $19.99/month.",extra:"Professional price is billed annually. Team starts at $69/month billed annually.",features:"App automation, multi-step workflows, integrations and AI-powered automation.",source:"https://zapier.com/pricing",status:"verified"},
+ "otter-ai":{free:"Yes — Basic plan available with 300 monthly transcription minutes.",price:"Pro: pricing varies by billing region and offer.",extra:"Official page shows annual and monthly options; confirm the price displayed for your account and country.",features:"Meeting transcription, speaker identification, notes, summaries and searchable conversations.",source:"https://otter.ai/pricing",status:"verified"},
+ "khan-academy-khanmigo":{free:"Free teacher tools are available in supported regions.",price:"Learner/parent plan: $4/month (US availability).",extra:"Annual plan: $44/year. Paid learner/parent subscription availability is region-limited.",features:"Guided AI tutoring, learning support, coding feedback and teacher tools.",source:"https://www.khanmigo.ai/pricing",status:"verified"},
+ "duolingo-max":{free:"Duolingo offers free learning; Max is a paid tier.",price:"Max availability/status: changing — verification required.",extra:"Duolingo announced plans to stop selling new Max subscriptions and transition existing individual subscribers. Check current in-app subscription options.",features:"AI-supported language practice, Roleplay and Video Call features where available.",source:"https://www.duolingo.com/help/what-is-duolingo-max",status:"pending"},
+ quizlet:{free:"Yes — free access with limits.",price:"Quizlet Plus: $35.99/year ($2.99/month equivalent).",extra:"Plus Unlimited: $44.99/year ($3.75/month equivalent). These are annual-billing equivalents, not month-to-month prices.",features:"Flashcards, study modes, practice tests and learning tools.",source:"https://quizlet.com/upgrade/",status:"verified"},
+ runway:{free:"Yes — Free plan includes 125 one-time credits.",price:"Standard: $15/month.",extra:"Annual billing: $12/month equivalent. Pro: $35/month or $28/month billed annually.",features:"AI video and image generation, editing, creative workflows and generative models.",source:"https://runway.com/pricing",status:"verified"},
+ descript:{free:"Free starting option is available; current included limits should be checked.",price:"Hobbyist: $24/person/month.",extra:"Annual billing: $16/person/month equivalent. Creator: $35 monthly or $24 annual-billing equivalent.",features:"Audio and video editing, transcription, screen recording and AI-assisted editing.",source:"https://www.descript.com/pricing",status:"verified"},
+ elevenlabs:{free:"Yes — Free plan with 10,000 credits/month.",price:"Starter: $6/month.",extra:"Creator: $22/month; annual billing $18.33/month equivalent. Introductory promotions may differ.",features:"Text-to-speech, speech-to-text, voice design, dubbing and audio generation.",source:"https://elevenlabs.io/pricing",status:"verified"},
+ suno:{free:"Yes — Free plan with 50 song credits/day.",price:"Pro: $10/month.",extra:"Annual billing: $96/year ($8/month equivalent). Premier: $30/month or $24/month billed annually.",features:"AI music and song generation, editing and audio uploads.",source:"https://suno.com/pricing",status:"verified"}
 };
-
 const tools=window.NEXORA_TOOLS||[];
 const first=document.getElementById("toolOne");
 const second=document.getElementById("toolTwo");
 const comparison=document.getElementById("comparison");
-
 function fill(select){
  tools.forEach(tool=>{
   const option=document.createElement("option");
@@ -133,40 +105,31 @@ function fill(select){
   select.appendChild(option);
  });
 }
-
 function card(tool){
  const info=verified[tool.id];
  const article=document.createElement("article");
  article.className="tool-card";
-
  const category=document.createElement("div");
  category.className="category";
  category.textContent=tool.category||"AI Tool";
-
  const title=document.createElement("h2");
  title.textContent=tool.name;
-
  const description=document.createElement("p");
  description.className="description";
  description.textContent=tool.description||"Explore this AI tool.";
-
  const price=document.createElement("div");
  price.className="price";
- price.textContent=info?info.price:"Pricing not yet verified";
-
+ price.textContent=info?info.price:"Pricing verification pending";
  const badge=document.createElement("span");
- badge.className="tag";
- badge.textContent=info?"Official pricing researched":"Research pending";
-
+ badge.className="tag"+(info&&info.status==="verified"?"":" pending");
+ badge.textContent=info&&info.status==="verified"?"Official source checked":"Verification pending";
  const details=[
   ["Provider",tool.provider||"Not available"],
-  ["Free plan",info?info.free:"Awaiting official verification"],
-  ["Pricing details",info?info.extra:"Awaiting official verification"],
-  ["Key capabilities",info?info.features:"Awaiting official verification"]
+  ["Free plan",info?info.free:"Not yet verified against an official source."],
+  ["Pricing details",info?info.extra:"We have not confirmed a current public price."],
+  ["Key capabilities",info?info.features:"See the provider's official website for current capabilities."]
  ];
-
  article.append(category,title,description,price,badge);
-
  details.forEach(([name,value])=>{
   const row=document.createElement("div");
   row.className="detail";
@@ -177,10 +140,8 @@ function card(tool){
   row.append(strong,span);
   article.appendChild(row);
  });
-
  const actions=document.createElement("div");
  actions.className="actions";
-
  const official=document.createElement("a");
  official.className="btn";
  official.href=tool.url;
@@ -188,8 +149,7 @@ function card(tool){
  official.rel="noopener noreferrer";
  official.textContent="Official Website";
  actions.appendChild(official);
-
- if(info){
+ if(info&&info.source){
   const source=document.createElement("a");
   source.className="btn secondary";
   source.href=info.source;
@@ -198,11 +158,9 @@ function card(tool){
   source.textContent="Pricing Source";
   actions.appendChild(source);
  }
-
  article.appendChild(actions);
  return article;
 }
-
 function render(){
  const a=tools.find(t=>t.id===first.value);
  const b=tools.find(t=>t.id===second.value);
@@ -210,17 +168,16 @@ function render(){
  if(a)comparison.appendChild(card(a));
  if(b)comparison.appendChild(card(b));
 }
-
 if(tools.length){
  fill(first);
  fill(second);
- first.value="chatgpt";
- second.value="claude";
+ first.value=tools.some(t=>t.id==="chatgpt")?"chatgpt":tools[0].id;
+ second.value=tools.some(t=>t.id==="claude")?"claude":(tools[1]||tools[0]).id;
  first.addEventListener("change",render);
  second.addEventListener("change",render);
  render();
 }else{
- comparison.textContent="AI tool data could not be loaded.";
+ comparison.textContent="AI tool data could not be loaded. Please check the data file.";
 }
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
