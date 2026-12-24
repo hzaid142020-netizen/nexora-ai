@@ -38,7 +38,7 @@ select{width:100%;padding:14px;background:#080f1c;color:white;border:1px solid v
 .btn{display:inline-block;padding:11px 15px;border-radius:8px;background:var(--green);color:#07130f;font-size:13px;font-weight:800}
 .btn.secondary{background:#202c40;color:white}
 .notice{margin-top:24px;padding:17px;border:1px solid #69552a;background:#292213;border-radius:12px;color:#e8d49c;line-height:1.7;font-size:13px}
-.research{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6}
+.research{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6}.matrix-wrap{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;overflow:hidden}.matrix-wrap h2{margin:0 0 6px;font-size:22px}.matrix-wrap>p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.6}.matrix-scroll{overflow-x:auto}table.matrix{width:100%;border-collapse:collapse;min-width:560px}table.matrix th,table.matrix td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px;line-height:1.6}table.matrix thead th{color:var(--green);font-size:12px;letter-spacing:.6px}table.matrix tbody th{width:22%;color:#dce5f4;font-weight:700}table.matrix td{color:var(--muted)}.selector-actions{display:flex;justify-content:center;margin-top:14px}.swap-btn{border:1px solid var(--line);background:#202c40;color:white;padding:10px 16px;border-radius:9px;font-weight:700;cursor:pointer}.swap-btn:hover{border-color:var(--green)}.same-tool-note{color:var(--amber);font-size:12px;text-align:center;margin:10px 0 0;min-height:18px}.matrix-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#12392f;color:#6ef0bf;font-size:11px}.matrix-status.pending{background:#3b3018;color:#f5d58a}
 footer{text-align:center;padding:35px;color:var(--muted);font-size:13px}
 @media(max-width:680px){.selectors,.comparison{grid-template-columns:1fr}main{margin:35px auto}.description{min-height:0}}
 </style>
@@ -58,7 +58,14 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:13px}
 <div class="panel"><label for="toolOne">FIRST AI TOOL</label><select id="toolOne"></select></div>
 <div class="panel"><label for="toolTwo">SECOND AI TOOL</label><select id="toolTwo"></select></div>
 </section>
+<div class="selector-actions"><button class="swap-btn" id="swapTools" type="button">⇄ Swap tools</button></div>
+<p class="same-tool-note" id="sameToolNote" aria-live="polite"></p>
 <section class="comparison" id="comparison" aria-live="polite"></section>
+<section class="matrix-wrap" aria-labelledby="matrixTitle">
+<h2 id="matrixTitle">Side-by-side comparison</h2>
+<p>Review the same decision factors in one place. Pricing and plan availability can vary by country and may change.</p>
+<div class="matrix-scroll" id="comparisonMatrix" aria-live="polite"></div>
+</section>
 <div class="notice">
 <strong>Pricing transparency:</strong> Prices are shown in USD and are based on official provider pages where available. Annual-billing equivalents are identified separately from month-to-month prices. Some providers vary prices by country, tax, platform, currency, account type or promotion. “Verification pending” means Nexora AI has not confirmed a current public price; it does not mean the tool is free.
 <div class="research">*PKR estimates use SBP conversion rate Rs 276.097 per USD, dated December 24, 2026; rounded to the nearest rupee. Estimates exclude bank/card fees and taxes and are not provider-quoted Pakistan prices. Where an annual-billing equivalent is shown first, the PKR estimate follows that equivalent.<br>Last checked: December 24, 2026. Always confirm the final price and regional availability on the provider’s own website before subscribing. <a href="https://www.sbp.org.pk/assets/document/conversion-rates-23-december-2026.pdf">SBP exchange-rate source</a>.</div>
@@ -176,14 +183,74 @@ function render(){
  comparison.replaceChildren();
  if(a)comparison.appendChild(card(a));
  if(b)comparison.appendChild(card(b));
+ renderMatrix(a,b);
+ const note=document.getElementById("sameToolNote");
+ if(note)note.textContent=a&&b&&a.id===b.id?"Choose two different tools to make a useful comparison.":"";
+}
+function renderMatrix(a,b){
+ const host=document.getElementById("comparisonMatrix");
+ if(!host)return;
+ host.replaceChildren();
+ if(!a||!b)return;
+ const rows=[
+  ["Category",t=>t.category||"Not listed"],
+  ["Provider",t=>t.provider||"Not listed"],
+  ["Free access",t=>(verified[t.id]||{}).free||"Not yet verified"],
+  ["Paid pricing",t=>(verified[t.id]||{}).price||"Pricing verification pending"],
+  ["Pricing details",t=>(verified[t.id]||{}).extra||"Check the provider's official pricing page"],
+  ["Key capabilities",t=>(verified[t.id]||{}).features||t.description||"See official website"],
+  ["Source status",t=>(verified[t.id]||{}).status==="verified"?"Official source checked":"Verification pending"]
+ ];
+ const table=document.createElement("table");
+ table.className="matrix";
+ const thead=document.createElement("thead");
+ const headRow=document.createElement("tr");
+ ["COMPARE","FIRST TOOL","SECOND TOOL"].forEach(label=>{
+  const th=document.createElement("th");th.textContent=label;headRow.appendChild(th);
+ });
+ thead.appendChild(headRow);table.appendChild(thead);
+ const tbody=document.createElement("tbody");
+ rows.forEach(([label,get])=>{
+  const tr=document.createElement("tr");
+  const th=document.createElement("th");th.scope="row";th.textContent=label;tr.appendChild(th);
+  [a,b].forEach(tool=>{
+   const td=document.createElement("td");
+   const value=get(tool);
+   if(label==="Source status"){
+    const badge=document.createElement("span");
+    const verifiedStatus=(verified[tool.id]||{}).status==="verified";
+    badge.className="matrix-status"+(verifiedStatus?"":" pending");
+    badge.textContent=value;td.appendChild(badge);
+   }else{td.textContent=value;}
+   tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+ });
+ table.append(thead.cloneNode(true),tbody);
+ host.appendChild(table);
 }
 if(tools.length){
  fill(first);
  fill(second);
  first.value=tools.some(t=>t.id==="chatgpt")?"chatgpt":tools[0].id;
  second.value=tools.some(t=>t.id==="claude")?"claude":(tools[1]||tools[0]).id;
- first.addEventListener("change",render);
- second.addEventListener("change",render);
+ first.addEventListener("change",()=>{
+  if(first.value===second.value){
+   const alternative=tools.find(t=>t.id!==first.value);
+   if(alternative)second.value=alternative.id;
+  }
+  render();
+ });
+ second.addEventListener("change",()=>{
+  if(second.value===first.value){
+   const alternative=tools.find(t=>t.id!==second.value);
+   if(alternative)first.value=alternative.id;
+  }
+  render();
+ });
+ document.getElementById("swapTools")?.addEventListener("click",()=>{
+  const current=first.value;first.value=second.value;second.value=current;render();
+ });
  render();
 }else{
  comparison.textContent="AI tool data could not be loaded. Please check the data file.";
