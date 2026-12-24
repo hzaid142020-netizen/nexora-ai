@@ -73,4 +73,6 @@ ids.forEach(id=>$(id).addEventListener('change',calculate));$('testDate').value=
 $('saveRecord').addEventListener('click',()=>{const score=calculate();const tool=$('toolName').value.trim(),task=$('taskName').value.trim();if(!tool||!task||score===null){$('scoreStatus').textContent='Enter the tool and task, then rate all six criteria before saving.';return}records.unshift({tool,task,date:$('testDate').value,score,prompt:$('exactPrompt').value,conditions:$('conditions').value,evidence:$('evidence').value,ratings:ids.map(id=>Number($(id).value))});persist();render();$('scoreStatus').textContent='Saved on this device only. It has not been submitted or published.'});
 $('resetForm').addEventListener('click',()=>{$('toolName').value='';$('taskName').value='';$('exactPrompt').value='';$('conditions').value='';$('evidence').value='';ids.forEach(id=>$(id).value='');calculate()});render();calculate()})();
 </script>
-</body></html>
+<!-- Vercel production deployment verification trigger -->
+</body>
+</html>
