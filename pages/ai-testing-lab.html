@@ -58,6 +58,27 @@ Do not skip code. Make sure the example works as provided.</pre>
 <li>Instructions are beginner-friendly and the supplied code works without repair.</li>
 </ul>
 <p class="small">Fairness note: test each tool in a fresh conversation, paste this prompt unchanged, do not add follow-up instructions, and verify the generated file in a browser. Record any tool-specific limitation instead of silently changing the task.</p>
+<h3 style="margin-top:22px">Task-specific pass/fail checks</h3>
+<p class="muted">Use these observable checks before assigning a score. A feature only counts as passed when it is visible in the supplied answer or verified in the saved HTML file.</p>
+<div class="grid">
+<div class="criterion"><strong>Structure</strong><p class="muted">A complete HTML document is supplied—not fragments that require missing files.</p></div>
+<div class="criterion"><strong>Required interface</strong><p class="muted">A visible heading, paragraph and button are present.</p></div>
+<div class="criterion"><strong>Interaction</strong><p class="muted">Clicking the button changes the paragraph text in a browser.</p></div>
+<div class="criterion"><strong>Technology explanation</strong><p class="muted">HTML, CSS and JavaScript are each explained accurately and distinctly.</p></div>
+<div class="criterion"><strong>Beginner support</strong><p class="muted">Comments and instructions explain what to do without assuming prior knowledge.</p></div>
+<div class="criterion"><strong>Self-contained</strong><p class="muted">No external library, build tool or missing asset is required.</p></div>
+</div>
+<h3 style="margin-top:22px">Repeatability rule</h3>
+<p class="muted">For a formal comparison, run the same prompt three times per tool in separate fresh conversations, on the same test date window and equivalent access conditions. Preserve each output. Report the median score and the full score range; do not quietly select the best attempt. If only one run is available, label it a single-run observation, not a comparative benchmark.</p>
+<h3 style="margin-top:22px">Shared scoring anchors</h3>
+<div class="grid">
+<div class="criterion"><span class="weight">0 / 5 · NOT DELIVERED</span><p class="muted">The criterion is absent, unusable or fundamentally incorrect.</p></div>
+<div class="criterion"><span class="weight">1 / 5 · MAJOR GAPS</span><p class="muted">Some relevant content exists, but major errors prevent reliable use.</p></div>
+<div class="criterion"><span class="weight">2 / 5 · PARTIAL</span><p class="muted">A partial attempt; multiple important omissions or repairs are needed.</p></div>
+<div class="criterion"><span class="weight">3 / 5 · ADEQUATE</span><p class="muted">Meets the core requirement, with limited issues or extra work.</p></div>
+<div class="criterion"><span class="weight">4 / 5 · STRONG</span><p class="muted">Complete and accurate, with only minor omissions or edits.</p></div>
+<div class="criterion"><span class="weight">5 / 5 · EXCELLENT</span><p class="muted">Fully meets the criterion, is easy to verify and needs no meaningful repair.</p></div>
+</div>
 </section>
 <h2>How a published benchmark must be conducted</h2>
 <div class="steps">
@@ -75,7 +96,7 @@ Do not skip code. Make sure the example works as provided.</pre>
 <div class="field"><label for="testDate">Test date</label><input id="testDate" type="date"></div>
 <div class="field"><label for="exactPrompt">Exact prompt used</label><textarea id="exactPrompt" maxlength="3000" placeholder="Paste the exact same prompt used for each tool. Do not include private information."></textarea></div>
 <div class="field"><label for="conditions">Plan, model and test conditions</label><textarea id="conditions" maxlength="600" placeholder="Record plan/access tier, model shown, settings and any relevant limits."></textarea></div>
-<div class="field"><label for="evidence">Evidence and verification notes</label><textarea id="evidence" maxlength="1000" placeholder="Describe what you checked, sources used, and where supporting evidence is stored."></textarea></div>
+<div class="field"><label for="evidence">Evidence and verification notes</label><textarea id="evidence" maxlength="1000" placeholder="Describe what you checked, sources used, and where supporting evidence is stored."></textarea></div>\n<div class="field"><label for="outputReview">Output record / observed behaviour</label><textarea id="outputReview" maxlength="5000" placeholder="Paste the generated HTML or summarize the observed output. Remove private information. For three runs, label Run 1, Run 2 and Run 3."></textarea></div>
 <div id="scoreInputs">
 <div class="score-row"><label for="sAccuracy">Accuracy & correctness <small>Weight: 25 points</small></label><select id="sAccuracy" data-weight="25"><option value="">Not tested</option><option value="0">0 / 5</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
 <div class="score-row"><label for="sInstructions">Instruction following <small>Weight: 20 points</small></label><select id="sInstructions" data-weight="20"><option value="">Not tested</option><option value="0">0 / 5</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
@@ -102,8 +123,8 @@ function render(){const host=$('savedRecords');host.innerHTML='';if(!records.len
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(records))}catch(e){$('scoreStatus').textContent='Could not save: browser storage may be unavailable or full.'}}
 ids.forEach(id=>$(id).addEventListener('change',calculate));$('testDate').value=new Date().toISOString().slice(0,10);$('year').textContent=new Date().getFullYear();
 $('copyBenchmarkPrompt').addEventListener('click',async()=>{const text=$('benchmarkPrompt').textContent;try{await navigator.clipboard.writeText(text);$('copyPromptStatus').textContent='Prompt copied.'}catch(e){$('copyPromptStatus').textContent='Select and copy the prompt manually.'}});
-$('saveRecord').addEventListener('click',()=>{const score=calculate();const tool=$('toolName').value.trim(),task=$('taskName').value.trim();if(!tool||!task||score===null){$('scoreStatus').textContent='Enter the tool and task, then rate all six criteria before saving.';return}records.unshift({tool,task,date:$('testDate').value,score,prompt:$('exactPrompt').value,conditions:$('conditions').value,evidence:$('evidence').value,ratings:ids.map(id=>Number($(id).value))});persist();render();$('scoreStatus').textContent='Saved on this device only. It has not been submitted or published.'});
-$('resetForm').addEventListener('click',()=>{$('toolName').value='';$('taskName').value='';$('exactPrompt').value='';$('conditions').value='';$('evidence').value='';ids.forEach(id=>$(id).value='');calculate()});render();calculate()})();
+$('saveRecord').addEventListener('click',()=>{const score=calculate();const tool=$('toolName').value.trim(),task=$('taskName').value.trim();if(!tool||!task||score===null){$('scoreStatus').textContent='Enter the tool and task, then rate all six criteria before saving.';return}records.unshift({tool,task,date:$('testDate').value,score,prompt:$('exactPrompt').value,conditions:$('conditions').value,evidence:$('evidence').value,outputReview:$('outputReview').value,ratings:ids.map(id=>Number($(id).value))});persist();render();$('scoreStatus').textContent='Saved on this device only. It has not been submitted or published.'});
+$('resetForm').addEventListener('click',()=>{$('toolName').value='';$('taskName').value='';$('exactPrompt').value='';$('conditions').value='';$('evidence').value='';$('outputReview').value='';ids.forEach(id=>$(id).value='');calculate()});render();calculate()})();
 </script>
 <!-- Vercel production deployment verification trigger -->
 </body>
