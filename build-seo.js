@@ -85,15 +85,14 @@ for (const tool of tools) {
   if (!/^https:\/\//i.test(String(tool.url || ""))) warnings.push("Official URL missing or not HTTPS: " + id);
   const toolPagePath = path.join(toolsDir, id + ".html");
   auditHtml(toolPagePath, SITE + "/tools/" + id + ".html", "tools/" + id + ".html");
-  if (fs.existsSync(toolPagePath) && !/href=["'][^"']*affiliate-disclosure\\.html["']/i.test(readText(toolPagePath))) errors.push("Missing Affiliate Disclosure link: tools/" + id + ".html");
+  if (fs.existsSync(toolPagePath) && !readText(toolPagePath).includes('href="../pages/affiliate-disclosure.html"')) errors.push("Missing Affiliate Disclosure link: tools/" + id + ".html");
 }
 const pageFiles = fs.existsSync(pagesDir) ? fs.readdirSync(pagesDir).filter(x => x.endsWith(".html")).sort() : [];
 for (const file of pageFiles) auditHtml(path.join(pagesDir, file), SITE + "/pages/" + file, "pages/" + file);
 auditHtml(path.join(ROOT, "index.html"), SITE + "/", "index.html");
 const homepage = readText(path.join(ROOT, "index.html"));
 for (const category of [...new Set(tools.map(tool => tool.category).filter(Boolean))]) {
-  const escaped = category.replace(/[.*+?^${}()|[\]\\]/g, "\\auditHtml(path.join(ROOT, "index.html"), SITE + "/", "index.html");");
-  if (!new RegExp('data-category=["\\\\\\\\']' + escaped + '["\\\\\\\\']').test(homepage)) errors.push("Homepage category card missing: " + category);
+  if (!homepage.includes('data-category="' + category + '"')) errors.push("Homepage category card missing: " + category);
 }
 const errorPagePath = path.join(ROOT, "404.html");
 if (!fs.existsSync(errorPagePath)) errors.push("Missing custom 404.html page");
