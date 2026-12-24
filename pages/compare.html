@@ -208,7 +208,7 @@ function renderMatrix(a,b){
  ["COMPARE","FIRST TOOL","SECOND TOOL"].forEach(label=>{
   const th=document.createElement("th");th.textContent=label;headRow.appendChild(th);
  });
- thead.appendChild(headRow);table.appendChild(thead);
+ thead.appendChild(headRow);
  const tbody=document.createElement("tbody");
  rows.forEach(([label,get])=>{
   const tr=document.createElement("tr");
@@ -226,7 +226,7 @@ function renderMatrix(a,b){
   });
   tbody.appendChild(tr);
  });
- table.append(thead.cloneNode(true),tbody);
+ table.append(thead,tbody);
  host.appendChild(table);
 }
 if(tools.length){
