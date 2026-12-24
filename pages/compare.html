@@ -61,7 +61,7 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:13px}
 <section class="comparison" id="comparison" aria-live="polite"></section>
 <div class="notice">
 <strong>Pricing transparency:</strong> Prices are shown in USD and are based on official provider pages where available. Annual-billing equivalents are identified separately from month-to-month prices. Some providers vary prices by country, tax, platform, currency, account type or promotion. “Verification pending” means Nexora AI has not confirmed a current public price; it does not mean the tool is free.
-<div class="research">Last checked: December 24, 2026. Always confirm the final price and regional availability on the provider’s own website before subscribing.</div>
+<div class="research">*PKR estimates use SBP conversion rate Rs 276.097 per USD, dated December 24, 2026; rounded to the nearest rupee. Estimates exclude bank/card fees and taxes and are not provider-quoted Pakistan prices. Where an annual-billing equivalent is shown first, the PKR estimate follows that equivalent.<br>Last checked: December 24, 2026. Always confirm the final price and regional availability on the provider’s own website before subscribing. <a href="https://www.sbp.org.pk/assets/document/conversion-rates-23-december-2026.pdf">SBP exchange-rate source</a>.</div>
 </div>
 </main>
 <footer>© <span id="year"></span> Nexora AI · Independent AI tools directory</footer>
@@ -120,6 +120,15 @@ function card(tool){
  const price=document.createElement("div");
  price.className="price";
  price.textContent=info?info.price:"Pricing verification pending";
+ const usdMatch=info&&info.price.match(/\$([\d,]+(?:\.\d+)?)/);
+ if(usdMatch){
+  const usd=Number(usdMatch[1].replace(/,/g,""));
+  const pkr=document.createElement("div");
+  pkr.className="research";
+  pkr.textContent="Approx. PKR "+Math.round(usd*276.10).toLocaleString("en-PK")+"/month*";
+  article.appendChild(price);
+  article.appendChild(pkr);
+ }
  const badge=document.createElement("span");
  badge.className="tag"+(info&&info.status==="verified"?"":" pending");
  badge.textContent=info&&info.status==="verified"?"Official source checked":"Verification pending";
