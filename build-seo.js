@@ -1,26 +1,73 @@
 /*
-  NEXORA AI — SAFE SITE AUDIT
-  Run with: node build-seo.js
-  This script is intentionally read-only. It never overwrites pages, app.js or sitemap.xml.
+  NEXORA AI — READ-ONLY SITE QUALITY AUDIT
+  Run from the project root: node build-seo.js
+  This script only reads files. It never writes or overwrites website content.
 */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const ROOT = __dirname;
 const SITE = "https://nexora-ai-inky-three.vercel.app";
-const dataPath = path.join(ROOT, "assets", "data.js");
-const sitemapPath = path.join(ROOT, "sitemap.xml");
+const ROOT = __dirname;
 const toolsDir = path.join(ROOT, "tools");
 const pagesDir = path.join(ROOT, "pages");
+const dataPath = path.join(ROOT, "assets", "data.js");
+const sitemapPath = path.join(ROOT, "sitemap.xml");
+const robotsPath = path.join(ROOT, "robots.txt");
 const errors = [];
 const warnings = [];
-const sandbox = { window: {} };
+const checkedFiles = [];
+function readText(file) {
+  return fs.readFileSync(file, "utf8");
+}
+function auditHtml(file, expectedUrl, label) {
+  if (!fs.existsSync(file)) {
+    errors.push("Missing file: " + label);
+    return;
+  }
+  const html = readText(file);
+  checkedFiles.push(label);
+  const titles = [...html.matchAll(/<title>([\s\S]*?)<\/title>/gi)];
+  if (titles.length !== 1 || !titles[0][1].trim()) errors.push("Expected exactly one non-empty title: " + label);
+  else if (titles[0][1].trim().length > 70) warnings.push("Long title (" + titles[0][1].trim().length + " chars): " + label);
+  const descriptions = [...html.matchAll(/<meta\b[^>]*name=["']description["'][^>]*>/gi)];
+  if (descriptions.length !== 1) errors.push("Expected exactly one meta description: " + label);
+  else {
+    const value = (descriptions[0][0].match(/content="([^"]*)"/i) || [])[1] || "";
+    if (!value) errors.push("Empty meta description: " + label);
+    else if (value.length < 50 || value.length > 160) warnings.push("Meta description length " + value.length + ": " + label);
+  }
+  const canonicals = [...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)];
+  if (canonicals.length !== 1) errors.push("Expected exactly one canonical URL: " + label);
+  else if (!canonicals[0][0].includes(expectedUrl)) errors.push("Canonical URL mismatch: " + label);
+  for (const [tag, pattern] of [
+    ["Open Graph title", /property=["']og:title["']/i],
+    ["Open Graph description", /property=["']og:description["']/i],
+    ["Open Graph URL", /property=["']og:url["']/i],
+    ["Open Graph image", /property=["']og:image["']/i],
+    ["Twitter card", /name=["']twitter:card["']/i],
+    ["Twitter title", /name=["']twitter:title["']/i],
+    ["Twitter description", /name=["']twitter:description["']/i],
+    ["Twitter image", /name=["']twitter:image["']/i]
+  ]) if (!pattern.test(html)) errors.push("Missing " + tag + ": " + label);
+  const schemas = [...html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
+  if (!schemas.length) errors.push("Missing JSON-LD structured data: " + label);
+  for (const match of schemas) {
+    try { JSON.parse(match[1]); }
+    catch (_) { errors.push("Invalid JSON-LD: " + label); }
+  }
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(x => x[1]);
+  if (new Set(ids).size !== ids.length) errors.push("Duplicate HTML id attribute: " + label);
+  const unsafeBlank = [...html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)]
+    .filter(x => !/\brel=["'][^"']*(noopener|noreferrer)/i.test(x[0]));
+  if (unsafeBlank.length) errors.push("External target=_blank links missing rel=noopener/noreferrer: " + label);
+}
 if (!fs.existsSync(dataPath)) {
   console.error("FAIL: assets/data.js not found.");
   process.exit(1);
 }
-vm.runInNewContext(fs.readFileSync(dataPath, "utf8"), sandbox, { timeout: 3000 });
+const sandbox = { window: {} };
+vm.runInNewContext(readText(dataPath), sandbox, { timeout: 3000 });
 const tools = sandbox.window.NEXORA_TOOLS;
 if (!Array.isArray(tools) || !tools.length) {
   console.error("FAIL: No tools found in assets/data.js.");
@@ -29,61 +76,38 @@ if (!Array.isArray(tools) || !tools.length) {
 const seen = new Set();
 for (const tool of tools) {
   const id = String(tool.id || "").trim();
-  if (!id) errors.push("Tool has no id: " + (tool.name || "(unnamed)"));
+  if (!id) { errors.push("Tool has no id: " + (tool.name || "(unnamed)")); continue; }
   if (seen.has(id)) errors.push("Duplicate tool id: " + id);
   seen.add(id);
-  if (!tool.name) errors.push("Missing name for tool id: " + id);
-  if (!tool.category) warnings.push("Missing category: " + id);
-  if (!tool.description) warnings.push("Missing description: " + id);
-  if (!/^https:\/\//i.test(String(tool.url || ""))) warnings.push("Official URL is missing or not HTTPS: " + id);
-  const file = path.join(toolsDir, id + ".html");
-  if (!fs.existsSync(file)) {
-    errors.push("Missing tool page: tools/" + id + ".html");
-    continue;
-  }
-  const html = fs.readFileSync(file, "utf8");
-  if (!/<title>[^<]+<\/title>/i.test(html)) errors.push("Missing title: tools/" + id + ".html");
-  if (!/<meta\b[^>]*name=["']description["'][^>]*>/i.test(html)) errors.push("Missing meta description: tools/" + id + ".html");
-  const canonicals = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi) || [];
-  if (canonicals.length !== 1) errors.push("Expected exactly one canonical URL: tools/" + id + ".html");
-  else if (!canonicals[0].includes(SITE + "/tools/" + id + ".html")) errors.push("Canonical URL mismatch: tools/" + id + ".html");
-  const schemas = [...html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
-  if (!schemas.length) warnings.push("No JSON-LD schema: tools/" + id + ".html");
-  for (const match of schemas) {
-    try { JSON.parse(match[1]); }
-    catch (_) { errors.push("Invalid JSON-LD: tools/" + id + ".html"); }
-  }
+  if (!tool.name) errors.push("Missing tool name: " + id);
+  if (!tool.category) warnings.push("Missing tool category: " + id);
+  if (!tool.description) warnings.push("Missing tool description: " + id);
+  if (!/^https:\/\//i.test(String(tool.url || ""))) warnings.push("Official URL missing or not HTTPS: " + id);
+  auditHtml(path.join(toolsDir, id + ".html"), SITE + "/tools/" + id + ".html", "tools/" + id + ".html");
 }
-const pageFiles = fs.existsSync(pagesDir) ? fs.readdirSync(pagesDir).filter(x => x.endsWith(".html")) : [];
-for (const file of pageFiles) {
-  const html = fs.readFileSync(path.join(pagesDir, file), "utf8");
-  if (!/<title>[^<]+<\/title>/i.test(html)) errors.push("Missing title: pages/" + file);
-  if (!/<meta\b[^>]*name=["']description["'][^>]*>/i.test(html)) errors.push("Missing meta description: pages/" + file);
-  const canonicals = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi) || [];
-  if (canonicals.length !== 1) errors.push("Expected exactly one canonical URL: pages/" + file);
-}
+const pageFiles = fs.existsSync(pagesDir) ? fs.readdirSync(pagesDir).filter(x => x.endsWith(".html")).sort() : [];
+for (const file of pageFiles) auditHtml(path.join(pagesDir, file), SITE + "/pages/" + file, "pages/" + file);
+auditHtml(path.join(ROOT, "index.html"), SITE + "/", "index.html");
 if (!fs.existsSync(sitemapPath)) errors.push("Missing sitemap.xml");
 else {
-  const sitemap = fs.readFileSync(sitemapPath, "utf8");
+  const sitemap = readText(sitemapPath);
   if (!sitemap.trimStart().startsWith('<?xml')) errors.push("XML declaration is not at the start of sitemap.xml");
   if (!sitemap.includes("</urlset>")) errors.push("Sitemap is missing closing urlset tag");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1]);
   if (new Set(urls).size !== urls.length) errors.push("Duplicate URLs in sitemap.xml");
-  for (const tool of tools) {
-    const expected = SITE + "/tools/" + tool.id + ".html";
-    if (!urls.includes(expected)) errors.push("Tool page missing from sitemap: " + expected);
-  }
-  for (const file of pageFiles) {
-    const expected = SITE + "/pages/" + file;
-    if (!urls.includes(expected)) errors.push("Page missing from sitemap: " + expected);
-  }
+  const expected = [SITE + "/", ...tools.map(t => SITE + "/tools/" + t.id + ".html"), ...pageFiles.map(f => SITE + "/pages/" + f)];
+  for (const url of expected) if (!urls.includes(url)) errors.push("Missing sitemap URL: " + url);
+  for (const url of urls) if (!expected.includes(url)) errors.push("Unexpected sitemap URL: " + url);
+  if (urls.length !== expected.length) errors.push("Sitemap URL count mismatch: expected " + expected.length + ", found " + urls.length);
 }
-console.log("NEXORA AI — READ-ONLY AUDIT");
-console.log("Tools checked: " + tools.length);
-console.log("Content pages checked: " + pageFiles.length);
+if (!fs.existsSync(robotsPath) || !readText(robotsPath).includes(SITE + "/sitemap.xml")) errors.push("robots.txt does not reference the correct sitemap URL");
+console.log("NEXORA AI — READ-ONLY SITE AUDIT");
+console.log("Tool pages checked: " + tools.length);
+console.log("Content pages checked: " + (pageFiles.length + 1));
+console.log("HTML files checked: " + checkedFiles.length);
 console.log("Errors: " + errors.length);
 console.log("Warnings: " + warnings.length);
 for (const item of errors) console.error("ERROR: " + item);
 for (const item of warnings) console.warn("WARNING: " + item);
-if (!errors.length) console.log("PASS: No structural SEO errors found.");
+if (!errors.length) console.log("PASS: No structural, metadata, schema, sitemap or basic link-security errors found.");
 if (errors.length) process.exitCode = 1;
