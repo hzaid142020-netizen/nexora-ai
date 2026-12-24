@@ -28,6 +28,37 @@
 <section class="criterion"><span class="weight">10 POINTS</span><h3>Ease of use</h3><p class="muted">How clear is the workflow, and how much avoidable effort is required?</p></section>
 <section class="criterion"><span class="weight">10 POINTS</span><h3>Practical value</h3><p class="muted">How much useful work is completed with reasonable editing and follow-up?</p></section>
 </div>
+<h2 id="benchmark-001">Benchmark 001 · Beginner Web Development</h2>
+<p class="muted">Status: test specification prepared. No AI tool has been tested or scored yet. The exact same prompt and checklist must be used for every tool.</p>
+<section class="panel">
+<h3>Fixed test prompt</h3>
+<p class="muted">Copy this prompt unchanged into each AI tool. Record the model/version and access tier shown by the provider.</p>
+<pre id="benchmarkPrompt" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#080f1c;border:1px solid var(--line);border-radius:12px;padding:18px;color:var(--text);font:13px/1.7 ui-monospace,monospace">You are a patient web development teacher. Teach a complete beginner how to create a simple interactive webpage using only HTML, CSS, and JavaScript.
+
+Requirements:
+1. Provide one complete, working HTML file.
+2. Include a heading, a paragraph, and a button.
+3. When the button is clicked, the paragraph text must change.
+4. Explain clearly what HTML, CSS, and JavaScript each do.
+5. Add simple comments in the code.
+6. Use beginner-friendly language and avoid external libraries.
+7. Explain exactly how to save and open the file in a web browser.
+
+Do not skip code. Make sure the example works as provided.</pre>
+<div class="button-row"><button class="button button-primary" id="copyBenchmarkPrompt" type="button">Copy fixed prompt</button><span id="copyPromptStatus" class="small" aria-live="polite"></span></div>
+<h3 style="margin-top:24px">Answer-check checklist</h3>
+<ul class="muted" style="line-height:1.9;padding-left:20px">
+<li>One complete HTML document is provided, including the required document structure.</li>
+<li>The page contains a heading, paragraph and button.</li>
+<li>Clicking the button changes the paragraph text when the file is opened in a browser.</li>
+<li>HTML, CSS and JavaScript roles are explained accurately.</li>
+<li>Code comments are present and useful to a beginner.</li>
+<li>No external libraries or missing files are required.</li>
+<li>Save-and-open instructions are clear and correct.</li>
+<li>Instructions are beginner-friendly and the supplied code works without repair.</li>
+</ul>
+<p class="small">Fairness note: test each tool in a fresh conversation, paste this prompt unchanged, do not add follow-up instructions, and verify the generated file in a browser. Record any tool-specific limitation instead of silently changing the task.</p>
+</section>
 <h2>How a published benchmark must be conducted</h2>
 <div class="steps">
 <div class="step"><strong>01 · Define one task.</strong><p class="muted">Choose a realistic, narrow task and write one fixed prompt with explicit success criteria.</p></div>
@@ -70,6 +101,7 @@ function calculate(){let weighted=0,complete=0;ids.forEach(id=>{const el=$(id);i
 function render(){const host=$('savedRecords');host.innerHTML='';if(!records.length){host.innerHTML='<p class="small">No local records saved yet.</p>';return}records.forEach((r,i)=>{const card=document.createElement('div');card.className='record';const title=document.createElement('strong');title.textContent=r.tool+' · '+r.task;const meta=document.createElement('p');meta.textContent=(r.date||'Date not set')+' · '+r.score+'/100 · Local draft record';const del=document.createElement('button');del.className='button button-ghost button-small';del.type='button';del.textContent='Delete';del.addEventListener('click',()=>{records.splice(i,1);persist();render()});card.append(title,meta,del);host.append(card)})}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(records))}catch(e){$('scoreStatus').textContent='Could not save: browser storage may be unavailable or full.'}}
 ids.forEach(id=>$(id).addEventListener('change',calculate));$('testDate').value=new Date().toISOString().slice(0,10);$('year').textContent=new Date().getFullYear();
+$('copyBenchmarkPrompt').addEventListener('click',async()=>{const text=$('benchmarkPrompt').textContent;try{await navigator.clipboard.writeText(text);$('copyPromptStatus').textContent='Prompt copied.'}catch(e){$('copyPromptStatus').textContent='Select and copy the prompt manually.'}});
 $('saveRecord').addEventListener('click',()=>{const score=calculate();const tool=$('toolName').value.trim(),task=$('taskName').value.trim();if(!tool||!task||score===null){$('scoreStatus').textContent='Enter the tool and task, then rate all six criteria before saving.';return}records.unshift({tool,task,date:$('testDate').value,score,prompt:$('exactPrompt').value,conditions:$('conditions').value,evidence:$('evidence').value,ratings:ids.map(id=>Number($(id).value))});persist();render();$('scoreStatus').textContent='Saved on this device only. It has not been submitted or published.'});
 $('resetForm').addEventListener('click',()=>{$('toolName').value='';$('taskName').value='';$('exactPrompt').value='';$('conditions').value='';$('evidence').value='';ids.forEach(id=>$(id).value='');calculate()});render();calculate()})();
 </script>
