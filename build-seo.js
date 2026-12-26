@@ -86,6 +86,7 @@ for (const tool of tools) {
   const toolPagePath = path.join(toolsDir, id + ".html");
   auditHtml(toolPagePath, SITE + "/tools/" + id + ".html", "tools/" + id + ".html");
   if (fs.existsSync(toolPagePath) && !readText(toolPagePath).includes('href="../pages/affiliate-disclosure.html"')) errors.push("Missing Affiliate Disclosure link: tools/" + id + ".html");
+  if (fs.existsSync(toolPagePath) && !readText(toolPagePath).includes("data-verification-panel")) errors.push("Missing editorial verification record: tools/" + id + ".html");
 }
 const pageFiles = fs.existsSync(pagesDir) ? fs.readdirSync(pagesDir).filter(x => x.endsWith(".html")).sort() : [];
 for (const file of pageFiles) auditHtml(path.join(pagesDir, file), SITE + "/pages/" + file, "pages/" + file);
