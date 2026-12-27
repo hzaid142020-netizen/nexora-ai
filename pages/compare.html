@@ -127,7 +127,7 @@ function card(tool){
  description.textContent=tool.description||"Explore this AI tool.";
  const price=document.createElement("div");
  price.className="price";
- price.textContent=info?info.price:"Pricing verification pending";
+ price.textContent=info&&info.status==="verified"?info.price:"Pricing verification pending";
  const usdMatch=info&&info.price.match(/\$([\d,]+(?:\.\d+)?)/);
  if(usdMatch){
   const usd=Number(usdMatch[1].replace(/,/g,""));
@@ -142,8 +142,8 @@ function card(tool){
  badge.textContent=info&&info.status==="verified"?"Official source checked":"Verification pending";
  const details=[
   ["Provider",tool.provider||"Not available"],
-  ["Free plan",info?info.free:"Not yet verified against an official source."],
-  ["Pricing details",info?info.extra:"We have not confirmed a current public price."],
+  ["Free plan",info&&info.status==="verified"?info.free:"Current free-tier details have not yet been rechecked against the provider source."],
+  ["Pricing details",info&&info.status==="verified"?info.extra:"Current prices and plan limits are awaiting a fresh official-source check."],
   ["Key capabilities",info?info.features:"See the provider's official website for current capabilities."]
  ];
  article.append(category,title,description,price,badge);
@@ -196,9 +196,9 @@ function renderMatrix(a,b){
  const rows=[
   ["Category",t=>t.category||"Not listed"],
   ["Provider",t=>t.provider||"Not listed"],
-  ["Free access",t=>(verified[t.id]||{}).free||"Not yet verified"],
-  ["Paid pricing",t=>(verified[t.id]||{}).price||"Pricing verification pending"],
-  ["Pricing details",t=>(verified[t.id]||{}).extra||"Check the provider's official pricing page"],
+  ["Free access",t=>(verified[t.id]||{}).status==="verified"?verified[t.id].free:"Not yet rechecked against the provider source"],
+  ["Paid pricing",t=>(verified[t.id]||{}).status==="verified"?verified[t.id].price:"Pricing verification pending"],
+  ["Pricing details",t=>(verified[t.id]||{}).status==="verified"?verified[t.id].extra:"Check the provider’s official pricing page for current terms"],
   ["Key capabilities",t=>(verified[t.id]||{}).features||t.description||"See official website"],
   ["Source status",t=>(verified[t.id]||{}).status==="verified"?"Official source checked":"Verification pending"]
  ];
