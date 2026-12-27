@@ -1,0 +1,110 @@
+name: Nexora AI Lighthouse Audit
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Mobile and desktop Lighthouse checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install Lighthouse
+        run: npm install --global lighthouse
+
+      - name: Run mobile and desktop audits on key page templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p lighthouse-reports
+          pages=(
+            "home|https://nexora-ai-inky-three.vercel.app/"
+            "tool-finder|https://nexora-ai-inky-three.vercel.app/pages/tool-finder.html"
+            "compare|https://nexora-ai-inky-three.vercel.app/pages/compare.html"
+            "guides|https://nexora-ai-inky-three.vercel.app/pages/guides.html"
+            "glossary|https://nexora-ai-inky-three.vercel.app/pages/ai-glossary.html"
+            "tool-chatgpt|https://nexora-ai-inky-three.vercel.app/tools/chatgpt.html"
+          )
+
+          for item in "${pages[@]}"; do
+            name="${item%%|*}"
+            url="${item#*|}"
+
+            echo "Running mobile Lighthouse: ${name}"
+            lighthouse "${url}" \
+              --chrome-flags="--headless --no-sandbox" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --form-factor=mobile \
+              --screenEmulation.mobile=true \
+              --output=html --output=json \
+              --output-path="lighthouse-reports/${name}-mobile.report" \
+              --quiet
+
+            echo "Running desktop Lighthouse: ${name}"
+            lighthouse "${url}" \
+              --chrome-flags="--headless --no-sandbox" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --preset=desktop \
+              --output=html --output=json \
+              --output-path="lighthouse-reports/${name}-desktop.report" \
+              --quiet
+          done
+
+      - name: Build score summary
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const dir = 'lighthouse-reports';
+          const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
+          const rows = [];
+          for (const file of files) {
+            try {
+              const report = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+              const c = report.categories || {};
+              const score = key => c[key]?.score == null ? 'N/A' : Math.round(c[key].score * 100);
+              rows.push({
+                report: file.replace('.report.json', ''),
+                performance: score('performance'),
+                accessibility: score('accessibility'),
+                bestPractices: score('best-practices'),
+                seo: score('seo')
+              });
+            } catch (error) {
+              console.error('Could not parse', file, error.message);
+            }
+          }
+          const header = '| Report | Performance | Accessibility | Best Practices | SEO |';
+          const rule = '|---|---:|---:|---:|---:|';
+          const body = rows.map(r => `| ${r.report} | ${r.performance} | ${r.accessibility} | ${r.bestPractices} | ${r.seo} |`).join('\n');
+          const markdown = [ '# Nexora AI Lighthouse Results', '', header, rule, body || '| No reports generated | — | — | — | — |', '' ].join('\n');
+          fs.writeFileSync('lighthouse-reports/SUMMARY.md', markdown);
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, markdown);
+          NODE
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-lighthouse-reports
+          path: lighthouse-reports/
+          if-no-files-found: warn
+          retention-days: 14
