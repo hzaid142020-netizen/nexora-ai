@@ -82,3 +82,24 @@
  .hero-visual .visual-grid,.hero-visual .orbit-a,.hero-visual .orbit-b,.hero-visual .visual-core,
  .hero-visual .core-spark,.hero-visual .pill-top,.hero-visual .pill-left,.hero-visual .pill-bottom,.hero-visual .visual-caption{animation:none!important}
 }
+
+
+/* Branded two-second homepage entry loader */
+.site-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;background:radial-gradient(ellipse at 50% 43%,#171b35 0%,#0b1020 42%,#080b14 78%);opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+.site-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-brand{display:flex;align-items:center;gap:11px;font:700 27px 'Space Grotesk',sans-serif;letter-spacing:-1px}
+.loader-brand .brand-mark{width:43px;height:43px;border-radius:14px;font-size:22px}
+.loader-orbit{position:relative;width:76px;height:76px;border:1px solid rgba(167,139,250,.2);border-radius:50%;display:grid;place-items:center;animation:loader-spin 3s linear infinite}
+.loader-orbit:before,.loader-orbit:after{content:"";position:absolute;border:1px solid rgba(85,214,194,.24);border-radius:50%;inset:9px;transform:rotate(55deg) scaleX(.55)}
+.loader-orbit:after{transform:rotate(-55deg) scaleX(.55);border-color:rgba(167,139,250,.3)}
+.loader-orbit span{position:absolute;width:7px;height:7px;border-radius:50%;background:#bba7ff;box-shadow:0 0 15px #a78bfa}
+.loader-orbit span:nth-child(1){top:2px;left:34px}
+.loader-orbit span:nth-child(2){right:5px;bottom:15px;background:#55d6c2;box-shadow:0 0 15px #55d6c2}
+.loader-orbit span:nth-child(3){left:5px;bottom:15px;background:#7db6ff;box-shadow:0 0 15px #7db6ff}
+.site-loader>p{margin:0;color:#b7a7f5;font-size:9px;font-weight:700;letter-spacing:2.5px}
+.loader-track{width:154px;height:3px;overflow:hidden;border-radius:9px;background:rgba(167,139,250,.16)}
+.loader-track span{display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,#a78bfa,#55d6c2);box-shadow:0 0 12px #8e7bea;animation:loader-progress 1.7s ease-in-out forwards}
+.site-loader small{color:#8290a8;font-size:10px;letter-spacing:.3px}
+@keyframes loader-spin{to{transform:rotate(360deg)}}
+@keyframes loader-progress{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){.loader-orbit,.loader-track span{animation:none}.loader-track span{width:100%}.site-loader{transition:none}}
