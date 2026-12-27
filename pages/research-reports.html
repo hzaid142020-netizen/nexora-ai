@@ -13,7 +13,7 @@
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Nexora AI Research Reports","description":"A public collection of documented AI tool tests and evidence-led research reports.","url":"https://nexora-ai-inky-three.vercel.app/pages/research-reports.html","isPartOf":{"@type":"WebSite","name":"Nexora AI","url":"https://nexora-ai-inky-three.vercel.app/"}}</script>
 </head><body>
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html"><span class="brand-mark">N</span><span>Nexora<span class="brand-accent">AI</span></span></a><nav class="main-nav" style="display:flex"><a href="../index.html#discover">Discover</a><a href="compare.html">Compare AI</a><a href="ai-testing-lab.html">Testing Lab</a><a href="research-standards.html">Standards</a><a href="guides.html">Guides</a></nav><div class="nav-actions"><a class="button button-small button-primary" href="tool-finder.html">Find a tool ↗</a></div></div></header>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html"><span class="brand-mark">N</span><span>Nexora<span class="brand-accent">AI</span></span></a><button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">☰</button><nav class="main-nav" id="mainNav"><a href="../index.html#discover">Discover</a><a href="compare.html">Compare AI</a><a href="ai-testing-lab.html">Testing Lab</a><a href="research-standards.html">Standards</a><a href="guides.html">Guides</a></nav><div class="nav-actions"><a class="button button-small button-primary" href="tool-finder.html">Find a tool ↗</a></div></div></header>
 <main class="container research">
 <section class="hero-box"><div class="eyebrow">NEXORA AI · ORIGINAL RESEARCH</div><h1>Research <span class="brand-accent">Reports</span></h1><p class="muted">A public record of what we test, what the evidence shows, and what remains unknown. Reports are published only when the method, conditions and supporting evidence are documented.</p><p class="meta">RESEARCH HUB · VERSION 1.0 · 24 DECEMBER 2026</p></section>
 <div class="callout"><strong>Our evidence promise:</strong> No invented scores, fake user surveys, unsupported winners or claims of hands-on testing. A planned test is labelled as planned; a completed report includes its test conditions and limitations.</div>
@@ -23,4 +23,19 @@
 <section class="panel"><h2>How research becomes a report</h2><ol><li>Define a narrow question and a testable task.</li><li>Set the same evaluation criteria before reviewing outputs.</li><li>Record product versions, access conditions and test dates.</li><li>Run the test and preserve relevant evidence.</li><li>Check factual claims and working outputs against appropriate references.</li><li>Review scoring, disclose limitations and publish only supported conclusions.</li></ol><p>Our public <a href="research-standards.html">Research & Editorial Standards</a> explain source quality, corrections, affiliate independence and our testing rules.</p></section>
 <section class="panel"><h2>Explore the research system</h2><p><a href="ai-testing-lab.html">AI Testing & Benchmark Lab</a> · The rubric and local worksheet for recording test observations.</p><p><a href="research-standards.html">Research & Editorial Standards</a> · How we handle sources, evidence, updates and corrections.</p><p><a href="how-to-choose-ai-tools.html">How to Choose AI Tools</a> · A practical checklist for evaluating products.</p><p><a href="contact.html">Contact Nexora AI</a> · Send a correction or suggest a research question.</p></section>
 </main><footer class="container" style="padding:25px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px">© <span id="year"></span> Nexora AI · Evidence before rankings.</footer>
-<script>document.getElementById('year').textContent=Math.max(new Date().getFullYear(), 2027);</script></body></html>
+<script>document.getElementById('year').textContent=Math.max(new Date().getFullYear(), 2027);</script>
+<script>
+(() => {
+  const toggle = document.getElementById("mobileMenuToggle");
+  const nav = document.getElementById("mainNav");
+  toggle?.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+  }));
+})();
+</script>
+</body></html>
