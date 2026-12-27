@@ -82,8 +82,8 @@
           class="save-tool ${isSaved ? "saved" : ""}"
           data-save="${escapeHTML(tool.id)}"
           aria-pressed="${isSaved}"
-          aria-label="${isSaved ? "Remove from" : "Save to"} favorites"
-          title="Save tool">
+          aria-label="${isSaved ? "Remove" : "Save"} ${escapeHTML(tool.name)} ${isSaved ? "from" : "to"} favorites"
+          title="${isSaved ? "Remove from" : "Save to"} favorites: ${escapeHTML(tool.name)}">
           ${isSaved ? "♥" : "♡"}
         </button>
 
@@ -315,6 +315,11 @@
   });
 
   document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav?.classList.contains("open")) {
+      nav.classList.remove("open");
+      menuToggle?.setAttribute("aria-expanded", "false");
+      menuToggle?.focus();
+    }
     if (
       (event.ctrlKey || event.metaKey) &&
       event.key.toLowerCase() === "k"
