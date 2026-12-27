@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Research & Editorial Standards","description":"Nexora AI's public policy for research, evidence, testing, corrections and editorial independence.","url":"https://nexora-ai-inky-three.vercel.app/pages/research-standards.html","isPartOf":{"@type":"WebSite","name":"Nexora AI","url":"https://nexora-ai-inky-three.vercel.app/"}}</script>
 </head>
 <body>
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html"><span class="brand-mark">N</span><span>Nexora<span class="brand-accent">AI</span></span></a><nav class="main-nav" style="display:flex"><a href="../index.html#discover">Discover</a><a href="compare.html">Compare AI</a><a href="ai-testing-lab.html">Testing Lab</a><a href="guides.html">Guides</a></nav><div class="nav-actions"><a class="button button-small button-primary" href="tool-finder.html">Find a tool ↗</a></div></div></header>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html"><span class="brand-mark">N</span><span>Nexora<span class="brand-accent">AI</span></span></a><button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">☰</button><nav class="main-nav" id="mainNav"><a href="../index.html#discover">Discover</a><a href="compare.html">Compare AI</a><a href="ai-testing-lab.html">Testing Lab</a><a href="guides.html">Guides</a></nav><div class="nav-actions"><a class="button button-small button-primary" href="tool-finder.html">Find a tool ↗</a></div></div></header>
 <main class="container editorial">
 <section class="hero-box"><div class="eyebrow">NEXORA AI · HOW WE WORK</div><h1>Research & <span class="brand-accent">Editorial Standards</span></h1><p class="muted">Our public guide to how information is researched, checked, tested, updated and corrected. The goal is useful, transparent decisions—not hype, unsupported rankings or claims of certainty.</p><p class="tag">POLICY · VERSION 1.0 · 24 DECEMBER 2026</p></section>
 <div class="callout"><strong>Important distinction:</strong> A listing or guide is not the same as a hands-on test. We identify what is independently verified, what comes from a provider, what is an editorial assessment and what has not yet been tested.</div>
@@ -31,5 +31,20 @@
 </main>
 <footer class="container" style="padding:25px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px">© <span id="year"></span> Nexora AI · Research with transparency.</footer>
 <script>document.getElementById('year').textContent=Math.max(new Date().getFullYear(), 2027);</script>
+
+<script>
+(() => {
+  const toggle = document.getElementById("mobileMenuToggle");
+  const nav = document.getElementById("mainNav");
+  toggle?.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+  }));
+})();
+</script>
 </body>
 </html>
