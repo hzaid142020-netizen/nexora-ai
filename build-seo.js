@@ -120,6 +120,37 @@ else {
   if (urls.length !== expected.length) errors.push("Sitemap URL count mismatch: expected " + expected.length + ", found " + urls.length);
 }
 if (!fs.existsSync(robotsPath) || !readText(robotsPath).includes(SITE + "/sitemap.xml")) errors.push("robots.txt does not reference the correct sitemap URL");
+function auditLocalReferences() {
+  for (const label of checkedFiles) {
+    if (!label.endsWith(".html")) continue;
+    const file = path.join(ROOT, label);
+    const html = readText(file);
+    const references = [...html.matchAll(/\\b(?:href|src|action)\\s*=\\s*(["'])(.*?)\\1/gi)];
+    for (const match of references) {
+      const reference = match[2].trim();
+      if (!reference || /^(?:[a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(reference)) continue;
+      const pathname = reference.split(/[?#]/, 1)[0];
+      if (!pathname) continue;
+      let decoded;
+      try { decoded = decodeURIComponent(pathname); }
+      catch (_) {
+        errors.push("Invalid URL encoding in local reference: " + label + " -> " + reference);
+        continue;
+      }
+      const target = decoded.startsWith("/")
+        ? path.resolve(ROOT, "." + decoded)
+        : path.resolve(path.dirname(file), decoded);
+      const relative = path.relative(ROOT, target);
+      if (relative === ".." || relative.startsWith(".." + path.sep) || path.isAbsolute(relative)) {
+        errors.push("Local reference escapes project directory: " + label + " -> " + reference);
+      } else if (!fs.existsSync(target)) {
+        errors.push("Broken local reference: " + label + " -> " + reference);
+      }
+    }
+  }
+}
+auditLocalReferences();
+
 console.log("NEXORA AI — READ-ONLY SITE AUDIT");
 console.log("Tool pages checked: " + tools.length);
 console.log("Content pages checked: " + (pageFiles.length + 1));
