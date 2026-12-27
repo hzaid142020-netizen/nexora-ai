@@ -10,7 +10,7 @@
 
 
 /* Desktop and tablet navigation refinement */
-@media (min-width: 1101px) {
+@media (min-width: 1451px) {
   .nav-wrap { gap: 18px; }
   .brand { flex: 0 0 auto; white-space: nowrap; font-size: 20px; gap: 9px; }
   .main-nav {
@@ -30,7 +30,7 @@
   .nav-submit { font-size: 11px; }
 }
 
-@media (min-width: 651px) and (max-width: 1100px) {
+@media (min-width: 651px) and (max-width: 1450px) {
   .site-header { height: 74px; }
   .mobile-menu-toggle { display: block; order: 3; }
   .nav-wrap { gap: 14px; }
