@@ -129,8 +129,8 @@ function auditLocalReferences() {
     for (const match of references) {
       const reference = match[2].trim();
       // Skip href/src values assembled dynamically inside inline JavaScript.
-      if (reference.includes("${") || /'\\s*\\+|\\+\\s*'/i.test(reference)) continue;
-      if (!reference || /^(?:[a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(reference)) continue;
+      if (reference.includes("$" + "{") || /'\s*\+|\+\s*'/i.test(reference)) continue;
+      if (!reference || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(reference)) continue;
       const pathname = reference.split(/[?#]/, 1)[0];
       if (!pathname) continue;
       let decoded;
