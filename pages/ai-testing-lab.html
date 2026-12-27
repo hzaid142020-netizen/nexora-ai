@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI Testing & Benchmark Lab","description":"Transparent methodology and a local scoring worksheet for repeatable AI tool evaluations.","url":"https://nexora-ai-inky-three.vercel.app/pages/ai-testing-lab.html","isPartOf":{"@type":"WebSite","name":"Nexora AI","url":"https://nexora-ai-inky-three.vercel.app/"}}</script>
 </head>
 <body>
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html"><span class="brand-mark">N</span><span>Nexora<span class="brand-accent">AI</span></span></a><nav class="main-nav" style="display:flex"><a href="../index.html#discover">Discover</a><a href="compare.html">Compare AI</a><a href="guides.html">Guides</a></nav><div class="nav-actions"><a class="button button-small button-primary" href="tool-finder.html">Find a tool ↗</a></div></div></header>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html"><span class="brand-mark">N</span><span>Nexora<span class="brand-accent">AI</span></span></a><button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">☰</button><nav class="main-nav" id="mainNav"><a href="../index.html#discover">Discover</a><a href="compare.html">Compare AI</a><a href="guides.html">Guides</a></nav><div class="nav-actions"><a class="button button-small button-primary" href="tool-finder.html">Find a tool ↗</a></div></div></header>
 <main class="container lab">
 <div class="hero-box"><div class="eyebrow">NEXORA AI · EVIDENCE BEFORE OPINION</div><h1>AI Testing & <span class="brand-accent">Benchmark Lab</span></h1><p class="muted">A public framework for comparing AI tools fairly. We define the task, keep test conditions visible, score against the same rubric and show evidence before publishing any result.</p><div class="button-row"><a class="button button-primary" href="#scorecard">Open scoring worksheet</a><a class="button button-ghost" href="compare.html">Browse tool comparison</a></div></div>
 <div class="notice"><strong>Current status: Methodology launched — benchmark results not yet published.</strong><br>No tool has been awarded a score on this page. The worksheet below calculates a practice score on your device; it does not submit results or create an official Nexora ranking.</div>
@@ -128,5 +128,20 @@ $('saveRecord').addEventListener('click',()=>{const score=calculate();const tool
 $('resetForm').addEventListener('click',()=>{$('toolName').value='';$('taskName').value='';$('exactPrompt').value='';$('conditions').value='';$('evidence').value='';$('outputReview').value='';ids.forEach(id=>$(id).value='');calculate()});render();calculate()})();
 </script>
 <!-- Vercel production deployment verification trigger -->
+
+<script>
+(() => {
+  const toggle = document.getElementById("mobileMenuToggle");
+  const nav = document.getElementById("mainNav");
+  toggle?.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+  }));
+})();
+</script>
 </body>
 </html>
