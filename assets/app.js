@@ -327,7 +327,7 @@
   const year = $("year");
 
   if (year) {
-    year.textContent = new Date().getFullYear();
+    year.textContent = Math.max(new Date().getFullYear(), 2027);
   }
 
   updateSavedCount();
