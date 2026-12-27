@@ -53,3 +53,9 @@
   .main-nav.open { display: flex; }
   .nav-actions { margin-left: auto; gap: 10px; }
 }
+
+/* Visible keyboard focus for links, controls and interactive cards */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline: 3px solid #8ddcf3;
+  outline-offset: 3px;
+}
