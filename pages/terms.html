@@ -14,8 +14,8 @@
 <body>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="../index.html"><span class="brand-mark">N</span><span>Nexora<span class="brand-accent">AI</span></span></a>
-      <nav class="main-nav"><a href="../index.html#discover">Discover</a><a href="guides.html">AI Guides</a><a href="about.html">About</a></nav>
+      <a class="brand" href="../index.html"><span class="brand-mark">N</span><span>Nexora<span class="brand-accent">AI</span></span></a><button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav"><a href="../index.html#discover">Discover</a><a href="guides.html">AI Guides</a><a href="about.html">About</a></nav>
       <div class="nav-actions"><a class="button button-small button-primary" href="../index.html">Back to home ↗</a></div>
     </div>
   </header>
@@ -51,5 +51,20 @@
   </main>
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nexora AI</span><span><a href="privacy.html">Privacy</a> · <a href="affiliate-disclosure.html">Affiliate Disclosure</a> · <a href="contact.html">Contact</a></span></div></footer>
   <script>document.getElementById("year").textContent=Math.max(new Date().getFullYear(), 2027);</script>
+
+<script>
+(() => {
+  const toggle = document.getElementById("mobileMenuToggle");
+  const nav = document.getElementById("mainNav");
+  toggle?.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+  }));
+})();
+</script>
 </body>
 </html>
