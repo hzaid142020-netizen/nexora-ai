@@ -2,6 +2,16 @@
 (() => {
   "use strict";
 
+
+  // Keep the branded homepage intro brief and then reveal the page.
+  const siteLoader = document.getElementById("siteLoader");
+  if (siteLoader) {
+    window.setTimeout(() => {
+      siteLoader.classList.add("is-hidden");
+      window.setTimeout(() => siteLoader.remove(), 500);
+    }, 2000);
+  }
+
   const tools = Array.isArray(window.NEXORA_TOOLS)
     ? window.NEXORA_TOOLS : [];
 
