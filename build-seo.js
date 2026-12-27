@@ -125,10 +125,10 @@ function auditLocalReferences() {
     if (!label.endsWith(".html")) continue;
     const file = path.join(ROOT, label);
     const html = readText(file);
-    const references = [...html.matchAll(/\\b(?:href|src|action)\\s*=\\s*(["'])(.*?)\\1/gi)];
+    const references = [...html.matchAll(/\b(?:href|src|action)\s*=\s*(["'])(.*?)\1/gi)];
     for (const match of references) {
       const reference = match[2].trim();
-      if (!reference || /^(?:[a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(reference)) continue;
+      if (!reference || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(reference)) continue;
       const pathname = reference.split(/[?#]/, 1)[0];
       if (!pathname) continue;
       let decoded;
