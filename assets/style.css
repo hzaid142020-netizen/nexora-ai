@@ -7,3 +7,49 @@
 
 /* Editorial verification record on AI tool profiles */
 .verification-panel{margin-top:8px;padding:24px;border:1px solid rgba(154,139,230,.28);border-radius:16px;background:linear-gradient(135deg,rgba(124,105,210,.09),rgba(16,25,41,.45))}.verification-kicker{margin:0 0 9px!important;color:#a99af0!important;font-size:10px!important;font-weight:800;letter-spacing:1.6px}.verification-panel h2{margin-bottom:14px!important}.verification-status{display:flex;align-items:center;gap:10px;margin:16px 0;padding:12px 14px;border:1px solid rgba(245,190,95,.24);border-radius:10px;background:rgba(245,190,95,.06);color:#f1d39a;font-size:13px}.verification-indicator{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#e5b65d;box-shadow:0 0 0 4px rgba(229,182,93,.12)}.verification-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.verification-item{display:grid;gap:6px;padding:13px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:10px;background:rgba(7,12,22,.35)}.verification-item span{color:#8996ad;font-size:10px}.verification-item strong{color:#e1e7f2;font-size:12px;line-height:1.5}.verification-note{margin:15px 0!important;color:#98a5ba!important;font-size:11px!important;line-height:1.8!important}.verification-link{font-size:12px;font-weight:700;color:#b8a9ff}@media(max-width:650px){.verification-panel{padding:18px}.verification-grid{grid-template-columns:1fr}}
+
+
+/* Desktop and tablet navigation refinement */
+@media (min-width: 1101px) {
+  .nav-wrap { gap: 18px; }
+  .brand { flex: 0 0 auto; white-space: nowrap; font-size: 20px; gap: 9px; }
+  .main-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+    gap: clamp(9px, 1vw, 15px);
+  }
+  .main-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 11px;
+    letter-spacing: -.1px;
+  }
+  .nav-actions { flex: 0 0 auto; gap: 12px; }
+  .nav-submit, .nav-actions .button { white-space: nowrap; }
+  .nav-submit { font-size: 11px; }
+}
+
+@media (min-width: 651px) and (max-width: 1100px) {
+  .site-header { height: 74px; }
+  .mobile-menu-toggle { display: block; order: 3; }
+  .nav-wrap { gap: 14px; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 73px;
+    left: 24px;
+    right: 24px;
+    max-height: calc(100vh - 90px);
+    overflow: auto;
+    padding: 18px 22px;
+    background: #0d1422;
+    border: 1px solid var(--line);
+    border-radius: 0 0 14px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .main-nav.open { display: flex; }
+  .nav-actions { margin-left: auto; gap: 10px; }
+}
