@@ -8,6 +8,47 @@
 <link rel="canonical" href="https://nexora-ai-inky-three.vercel.app/pages/budget-planner.html">
 <meta property="og:type" content="website"><meta property="og:title" content="AI Budget Planner | Nexora AI"><meta property="og:description" content="A simple local calculator to plan your monthly AI subscriptions in PKR."><meta property="og:url" content="https://nexora-ai-inky-three.vercel.app/pages/budget-planner.html"><meta property="og:image" content="https://nexora-ai-inky-three.vercel.app/assets/og-cover.svg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Budget Planner | Nexora AI"><meta name="twitter:description" content="Plan your monthly AI tool spending in PKR."><meta name="twitter:image" content="https://nexora-ai-inky-three.vercel.app/assets/og-cover.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nexora-ai-inky-three.vercel.app/pages/budget-planner.html#webpage",
+      "url": "https://nexora-ai-inky-three.vercel.app/pages/budget-planner.html",
+      "name": "AI Budget Planner | Nexora AI",
+      "description": "Plan a monthly AI tools budget in Pakistani rupees. Add subscriptions, estimate spending and see how much budget remains.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Nexora AI",
+        "url": "https://nexora-ai-inky-three.vercel.app/"
+      },
+      "mainEntity": {
+        "@id": "https://nexora-ai-inky-three.vercel.app/pages/budget-planner.html#app"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nexora-ai-inky-three.vercel.app/pages/budget-planner.html#app",
+      "name": "Nexora AI Budget Planner",
+      "url": "https://nexora-ai-inky-three.vercel.app/pages/budget-planner.html",
+      "description": "A browser-based calculator for estimating monthly AI subscription spending and remaining budget in Pakistani rupees.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript enabled",
+      "isAccessibleForFree": true,
+      "featureList": [
+        "Set a monthly budget in Pakistani rupees",
+        "Add, edit and remove AI subscription entries",
+        "Calculate estimated monthly spending",
+        "Calculate remaining budget",
+        "Run calculations locally in the browser"
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#080b14;--panel:#111a2a;--text:#edf2ff;--muted:#aab5c9;--line:#29354c;--purple:#a78bfa;--cyan:#67e8f9;--green:#86efac;--red:#fca5a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17203b 0,transparent 40%),var(--bg);color:var(--text);font:16px/1.65 "DM Sans",sans-serif}.wrap{width:min(1050px,calc(100% - 36px));margin:auto}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.top{border-bottom:1px solid #ffffff12;background:#080b14ed}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 22px "Space Grotesk";color:#fff}.brand b{color:var(--purple)}.navlinks{display:flex;gap:20px;font-size:14px;color:var(--muted)}.hero{padding:65px 0 28px;max-width:850px}.eyebrow,.kicker{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--cyan)}h1,h2,h3{font-family:"Space Grotesk";line-height:1.2}h1{font-size:clamp(38px,6vw,60px);letter-spacing:-2px;margin:14px 0}h1 span,h2 span{color:var(--purple)}.hero p{font-size:18px;color:#c2ccdc}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin:12px 0 50px}.panel{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(145deg,#151f33,#0e1523)}.panel h2{font-size:21px;margin:0 0 16px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-weight:700;font-size:14px}.field input,.tool-row input{width:100%;background:#0a1220;border:1px solid #3a4962;color:var(--text);border-radius:10px;padding:12px;font:inherit}.field input:focus,.tool-row input:focus{outline:2px solid var(--cyan);outline-offset:2px}.hint{color:var(--muted);font-size:12px;margin:4px 0}.tool-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,170px) 38px;gap:10px;align-items:end;margin:12px 0;padding:13px;border:1px solid #293a55;border-radius:13px;background:#0b1321}.tool-field{display:grid;gap:6px;min-width:0}.tool-field label{font-size:11px;font-weight:700;letter-spacing:.5px;color:#aab5c9}.visible-value{display:block;min-height:24px;padding:3px 1px;color:#f3f6ff;font-weight:700;font-size:14px;overflow-wrap:anywhere}.visible-value.price{color:var(--cyan);font-family:"Space Grotesk";font-size:15px}.tool-field input{width:100%;min-width:0;background:#101c2e;border:1px solid #465875;color:#fff;border-radius:9px;padding:11px 10px;font:inherit}.tool-field input:focus{outline:2px solid var(--cyan);outline-offset:2px}.remove{border:1px solid #46536b;border-radius:9px;background:#18243a;color:#fff;font-size:20px;cursor:pointer}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:1px solid #46536b;border-radius:10px;padding:10px 14px;background:#18243a;color:#fff;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(110deg,#8b5cf6,#6d5ce7);border-color:#8b5cf6}.summary{position:sticky;top:18px;height:max-content}.metric{padding:16px;border:1px solid var(--line);border-radius:13px;background:#0b1321;margin:10px 0}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font:700 clamp(24px,4vw,32px) "Space Grotesk";display:block;margin-top:3px}.meter{height:10px;border-radius:20px;background:#26334a;overflow:hidden;margin:14px 0}.meter span{height:100%;display:block;width:0;background:linear-gradient(90deg,#67e8f9,#a78bfa);transition:width .2s}.status{font-size:13px;color:var(--green)}.status.over{color:var(--red)}.note{color:var(--muted);font-size:13px;margin:20px 0}.footer{border-top:1px solid var(--line);padding:25px 0 38px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px}@media(max-width:720px){.layout{grid-template-columns:1fr}.summary{position:static}.navlinks{gap:10px;font-size:12px}.navlinks a:nth-child(2){display:none}.tool-row{grid-template-columns:minmax(0,1fr) minmax(110px,135px) 36px;padding:10px;gap:7px}.tool-field label{font-size:10px}.panel{padding:17px}}
