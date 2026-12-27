@@ -128,14 +128,13 @@ function card(tool){
  const price=document.createElement("div");
  price.className="price";
  price.textContent=info&&info.status==="verified"?info.price:"Pricing verification pending";
+ let pkr=null;
  const usdMatch=info&&info.price.match(/\$([\d,]+(?:\.\d+)?)/);
  if(usdMatch){
   const usd=Number(usdMatch[1].replace(/,/g,""));
-  const pkr=document.createElement("div");
+  pkr=document.createElement("div");
   pkr.className="research";
-  pkr.textContent="Approx. PKR "+Math.round(usd*276.10).toLocaleString("en-PK")+"/month*";
-  article.appendChild(price);
-  article.appendChild(pkr);
+  pkr.textContent="Approx. PKR "+Math.round(usd*276.097).toLocaleString("en-PK")+"/month*";
  }
  const badge=document.createElement("span");
  badge.className="tag"+(info&&info.status==="verified"?"":" pending");
@@ -147,6 +146,7 @@ function card(tool){
   ["Key capabilities",info?info.features:"See the provider's official website for current capabilities."]
  ];
  article.append(category,title,description,price,badge);
+ if(pkr)article.appendChild(pkr);
  details.forEach(([name,value])=>{
   const row=document.createElement("div");
   row.className="detail";
