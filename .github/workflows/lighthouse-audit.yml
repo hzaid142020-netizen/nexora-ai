@@ -29,7 +29,7 @@ jobs:
       - name: Install Lighthouse
         run: npm install --global lighthouse
 
-      - name: Run mobile and desktop audits on key page templates
+      - name: Run mobile and desktop Lighthouse checks
         shell: bash
         run: |
           set -euo pipefail
@@ -67,7 +67,7 @@ jobs:
               --quiet
           done
 
-      - name: Build score summary
+      - name: Build score and lab-metrics summary
         if: always()
         run: |
           node <<'NODE'
@@ -76,27 +76,68 @@ jobs:
           const dir = 'lighthouse-reports';
           const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
           const rows = [];
+          const failedAudits = [];
+
+          const metric = (audits, id) => {
+            const value = audits[id]?.numericValue;
+            if (typeof value !== 'number') return 'N/A';
+            if (id === 'cumulative-layout-shift') return value.toFixed(3);
+            return Math.round(value).toLocaleString('en-US');
+          };
+
           for (const file of files) {
             try {
               const report = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
               const c = report.categories || {};
+              const audits = report.audits || {};
               const score = key => c[key]?.score == null ? 'N/A' : Math.round(c[key].score * 100);
               rows.push({
                 report: file.replace('.report.json', ''),
                 performance: score('performance'),
                 accessibility: score('accessibility'),
                 bestPractices: score('best-practices'),
-                seo: score('seo')
+                seo: score('seo'),
+                lcp: metric(audits, 'largest-contentful-paint'),
+                cls: metric(audits, 'cumulative-layout-shift'),
+                tbt: metric(audits, 'total-blocking-time'),
+                fcp: metric(audits, 'first-contentful-paint')
               });
+
+              for (const [id, audit] of Object.entries(audits)) {
+                if (audit.score !== null && audit.score !== undefined && audit.score < 1 &&
+                    ['opportunity', 'table', 'list'].includes(audit.details?.type)) {
+                  failedAudits.push({
+                    report: file.replace('.report.json', ''),
+                    title: audit.title || id,
+                    savings: audit.displayValue || ''
+                  });
+                }
+              }
             } catch (error) {
               console.error('Could not parse', file, error.message);
             }
           }
-          const header = '| Report | Performance | Accessibility | Best Practices | SEO |';
-          const rule = '|---|---:|---:|---:|---:|';
-          const body = rows.map(r => `| ${r.report} | ${r.performance} | ${r.accessibility} | ${r.bestPractices} | ${r.seo} |`).join('\n');
-          const markdown = [ '# Nexora AI Lighthouse Results', '', header, rule, body || '| No reports generated | — | — | — | — |', '' ].join('\n');
-          fs.writeFileSync('lighthouse-reports/SUMMARY.md', markdown);
+
+          const header = '| Report | Performance | Accessibility | Best Practices | SEO | LCP (ms) | CLS | TBT (ms) | FCP (ms) |';
+          const rule = '|---|---:|---:|---:|---:|---:|---:|---:|---:|';
+          const body = rows.map(r => `| ${r.report} | ${r.performance} | ${r.accessibility} | ${r.bestPractices} | ${r.seo} | ${r.lcp} | ${r.cls} | ${r.tbt} | ${r.fcp} |`).join('\n');
+          const issueBody = failedAudits.slice(0, 30).map(x => `| ${x.report} | ${x.title.replace(/\\|/g, '/') } | ${x.savings.replace(/\\|/g, '/') } |`).join('\n');
+          const markdown = [
+            '# Nexora AI Lighthouse Results',
+            '',
+            'These are Lighthouse lab measurements. They are not field Core Web Vitals from real visitors.',
+            '',
+            header, rule, body || '| No reports generated | — | — | — | — | — | — | — | — |',
+            '',
+            '## Opportunities and audits to review',
+            '',
+            '| Report | Audit | Displayed impact |',
+            '|---|---|---|',
+            issueBody || '| No scored opportunity/table/list audits were flagged | — | — |',
+            ''
+          ].join('\n');
+
+          fs.writeFileSync(path.join(dir, 'SUMMARY.md'), markdown);
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, markdown);
           NODE
 
