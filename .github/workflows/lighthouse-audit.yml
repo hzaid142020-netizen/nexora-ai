@@ -92,7 +92,7 @@ jobs:
               const audits = report.audits || {};
               const score = key => c[key]?.score == null ? 'N/A' : Math.round(c[key].score * 100);
               rows.push({
-                report: file.replace('.report.json', ''),
+                report: file.replace(/\.report\.json$/, ''),
                 performance: score('performance'),
                 accessibility: score('accessibility'),
                 bestPractices: score('best-practices'),
@@ -107,7 +107,7 @@ jobs:
                 if (audit.score !== null && audit.score !== undefined && audit.score < 1 &&
                     ['opportunity', 'table', 'list'].includes(audit.details?.type)) {
                   failedAudits.push({
-                    report: file.replace('.report.json', ''),
+                    report: file.replace(/\.report\.json$/, ''),
                     title: audit.title || id,
                     savings: audit.displayValue || ''
                   });
