@@ -6,7 +6,7 @@ Nexora AI publishes editorial descriptions and guidance. Provider features, avai
 
 ## Start here
 
-- [Nexora Knowledge Assistant](https://nexora-ai-inky-three.vercel.app/pages/nexora-assistant.html): Ask questions about Nexora in English or Urdu and get links to reviewed guidance.
+- [Nexora Voice Guide](https://nexora-ai-inky-three.vercel.app/pages/voice-guide.html): Speak or type questions and read or listen to English and Urdu guidance. Live AI requires secure server configuration.\n- [Nexora Knowledge Assistant](https://nexora-ai-inky-three.vercel.app/pages/nexora-assistant.html): Ask questions about Nexora in English or Urdu and get links to reviewed guidance.
 
 - [Homepage](https://nexora-ai-inky-three.vercel.app/): Discover the AI tool directory.
 - [Bilingual Help Center](https://nexora-ai-inky-three.vercel.app/pages/help-center.html): Help in English and Urdu.
