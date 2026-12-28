@@ -107,3 +107,9 @@
 /* Hero colour-only refinement: restore the deep Nexora dark canvas */
 .hero{position:relative;isolation:isolate}
 .hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(ellipse at 12% 38%,rgba(119,91,211,.18),transparent 38%),radial-gradient(ellipse at 88% 70%,rgba(40,174,163,.12),transparent 36%),linear-gradient(115deg,#0b1020 0%,#0a1220 52%,#0a1720 100%)}
+
+
+/* Accessibility refinement: keep tool detail panels readable on the dark Nexora theme. */
+.tool-information span,.tool-info-card,.pricing-note,.tool-logo-large{background-color:var(--panel2,#141d2e)!important;color:var(--text,#f4f6ff)!important}
+.tool-info-card h3{color:var(--text,#f4f6ff)!important}
+.tool-info-card p{color:var(--muted,#aab5c9)!important;opacity:1!important}
