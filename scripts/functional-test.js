@@ -56,7 +56,7 @@ async function run(name, fn) {
     await page.locator("#ask").click();
     await page.waitForTimeout(700);
     check((await page.locator("#answerText").innerText()).length > 10, "Question returns built-in guidance when live AI is disabled");
-    check((await page.locator("#status").innerText()).length > 0, "Voice Guide provides request status feedback");
+    check((await page.locator("#status").innerText()).length > 0, "Voice Guide provides request status feedback");\n    check(await page.locator("#previewVoice").isVisible(), "Voice preview control is visible");\n    await page.locator("#previewVoice").click();\n    await page.locator("#stop").click();\n    check(await page.locator("#voice option").count() >= 1, "Voice selector always includes automatic mode");
   });
 
   await run("Compare AI selectors, comparison matrix and swap", async () => {
