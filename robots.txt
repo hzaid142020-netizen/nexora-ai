@@ -1,3 +1,16 @@
 User-agent: *
 Allow: /
+
+# Allow ChatGPT Search to discover and cite public Nexora pages.
+User-agent: OAI-SearchBot
+Allow: /
+
+# Search access and model-training access are separate choices.
+# Nexora permits search discovery but does not grant GPTBot training crawl access.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Googlebot
+Allow: /
+
 Sitemap: https://nexora-ai-inky-three.vercel.app/sitemap.xml
