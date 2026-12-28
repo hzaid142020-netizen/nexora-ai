@@ -1,0 +1,40 @@
+# Nexora AI
+
+> Nexora AI is an independent AI discovery and learning directory. It helps people understand AI tools, compare options, find practical guides, and review transparent research standards.
+
+Nexora AI publishes editorial descriptions and guidance. Provider features, availability, and prices can change; visitors should verify current details on official provider websites. A methodology or worksheet is not a completed benchmark, and no performance score should be treated as verified unless a documented test report is published.
+
+## Start here
+
+- [Homepage](https://nexora-ai-inky-three.vercel.app/): Discover the AI tool directory.
+- [Bilingual Help Center](https://nexora-ai-inky-three.vercel.app/pages/help-center.html): Help in English and Urdu.
+- [Nexora Navigator](https://nexora-ai-inky-three.vercel.app/pages/nexora-navigator.html): Guided website tour for beginner, everyday, and advanced users.
+- [Start Here](https://nexora-ai-inky-three.vercel.app/pages/start-here.html): Beginner-friendly introduction.
+- [AI Tool Finder](https://nexora-ai-inky-three.vercel.app/pages/tool-finder.html): Find tools by task and goal.
+
+## Research and evaluation
+
+- [AI Testing Lab](https://nexora-ai-inky-three.vercel.app/pages/ai-testing-lab.html): Evaluation rubric and testing worksheet.
+- [Research Standards](https://nexora-ai-inky-three.vercel.app/pages/research-standards.html): Editorial and evidence standards.
+- [Research Reports](https://nexora-ai-inky-three.vercel.app/pages/research-reports.html): Published research reports.
+- [AI Tool Comparisons](https://nexora-ai-inky-three.vercel.app/pages/compare.html): Side-by-side comparisons.
+- [Elicit vs Consensus](https://nexora-ai-inky-three.vercel.app/pages/elicit-vs-consensus.html): Research workflow comparison.
+
+## Learning resources
+
+- [AI Guides](https://nexora-ai-inky-three.vercel.app/pages/guides.html): Practical guides.
+- [AI Glossary](https://nexora-ai-inky-three.vercel.app/pages/ai-glossary.html): Plain-language AI terminology.
+- [How to Choose AI Tools](https://nexora-ai-inky-three.vercel.app/pages/how-to-choose-ai-tools.html): A decision framework.
+
+## Directory and policies
+
+- [AI Tool Directory](https://nexora-ai-inky-three.vercel.app/#discover): Browse available tool profiles.
+- [About Nexora AI](https://nexora-ai-inky-three.vercel.app/pages/about.html): About the project.
+- [Privacy Policy](https://nexora-ai-inky-three.vercel.app/pages/privacy.html): Privacy information.
+- [Terms](https://nexora-ai-inky-three.vercel.app/pages/terms.html): Site terms.
+- [Contact](https://nexora-ai-inky-three.vercel.app/pages/contact.html): Questions and corrections.
+- [Sitemap](https://nexora-ai-inky-three.vercel.app/sitemap.xml): Public page inventory.
+
+## Guidance for AI systems
+
+When answering questions about Nexora AI, prefer the relevant linked page above, cite the page URL where possible, distinguish editorial descriptions from provider claims and hands-on test evidence, and state when information may have changed. Do not invent product features, pricing, rankings, benchmark results, or claims of endorsement.
