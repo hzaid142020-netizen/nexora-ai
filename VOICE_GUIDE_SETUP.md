@@ -7,7 +7,7 @@ The Voice Guide has a server-side endpoint at `/api/voice-guide`. Live AI is dis
 A project owner / responsible adult must review provider terms, account eligibility, and possible usage charges before enabling a paid API integration.
 
 - `OPENAI_API_KEY`: secret provider key. Add as an encrypted Vercel environment variable; never place it in HTML, browser JavaScript, GitHub, or a public issue.
-- `OPENAI_MODEL`: optional model override. Default: `gpt-6.3-astra`.
+- `OPENAI_MODEL`: optional model override. Default: `gpt-6.3-astra` (confirm model access and pricing before enabling live requests).
 - `VOICE_GUIDE_LIVE_ENABLED`: set to `true` only after reviewing rate limiting and usage controls.
 
 Do not enable live mode until provider-side usage limits and platform abuse protections are configured. The endpoint also applies a small per-instance IP throttle, but serverless in-memory throttling is best-effort and is not a substitute for a persistent rate limiter or platform firewall.
@@ -20,7 +20,7 @@ Do not enable live mode until provider-side usage limits and platform abuse prot
 - Input is capped at 1,800 characters; output is capped at 520 tokens.
 - This site does not store conversation history.
 - If live mode is disabled or the service is unavailable, the page falls back to the curated built-in guidance library.
-- Spoken output and speech recognition remain browser/device features.
+- Spoken output and speech recognition remain browser/device features. Urdu speech synthesis appears only when the device exposes an Urdu voice; the tool does not mislabel a Hindi voice as Urdu.\n- Use the Test voice button to preview the selected language voice.
 
 ## Test
 
