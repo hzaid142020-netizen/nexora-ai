@@ -103,3 +103,8 @@
 @keyframes loader-spin{to{transform:rotate(360deg)}}
 @keyframes loader-progress{from{width:0}to{width:100%}}
 @media(prefers-reduced-motion:reduce){.loader-orbit,.loader-track span{animation:none}.loader-track span{width:100%}.site-loader{transition:none}}
+
+
+/* Hero colour-only refinement: restore the deep Nexora dark canvas */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(ellipse at 12% 38%,rgba(119,91,211,.18),transparent 38%),radial-gradient(ellipse at 88% 70%,rgba(40,174,163,.12),transparent 36%),linear-gradient(115deg,#0b1020 0%,#0a1220 52%,#0a1720 100%)}
