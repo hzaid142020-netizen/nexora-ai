@@ -113,3 +113,8 @@
 .tool-information span,.tool-info-card,.pricing-note,.tool-logo-large{background-color:var(--panel2,#141d2e)!important;color:var(--text,#f4f6ff)!important}
 .tool-info-card h3{color:var(--text,#f4f6ff)!important}
 .tool-info-card p{color:var(--muted,#aab5c9)!important;opacity:1!important}
+
+
+/* Keep decorative artwork subtle without dimming its readable text labels. */
+.banner-art{opacity:1!important}
+.banner-art .banner-ring,.banner-art .banner-star{opacity:.28}
