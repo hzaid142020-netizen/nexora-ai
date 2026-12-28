@@ -45,6 +45,20 @@ async function run(name, fn) {
     check(await page.locator("#savedCount").innerText() === "0", "Favorite can be removed");
   });
 
+  await run("Bilingual Voice Guide, topic answers and browser-safe fallback", async () => {
+    await page.goto(SITE + "/pages/voice-guide.html", { waitUntil: "domcontentloaded" });
+    check((await page.title()).includes("Nexora Voice Guide"), "Voice Guide page title loads");
+    await page.locator('[data-topic="study"]').click();
+    check((await page.locator("#answerText").innerText()).includes("textbook"), "Study topic renders guidance");
+    await page.locator('[data-lang="ur"]').click();
+    check(await page.locator("#voiceGuide").getAttribute("dir") === "rtl", "Urdu mode switches to right-to-left");
+    await page.locator("#question").fill("AI کیا ہے؟");
+    await page.locator("#ask").click();
+    await page.waitForTimeout(700);
+    check((await page.locator("#answerText").innerText()).length > 10, "Question returns built-in guidance when live AI is disabled");
+    check((await page.locator("#status").innerText()).length > 0, "Voice Guide provides request status feedback");
+  });
+
   await run("Compare AI selectors, comparison matrix and swap", async () => {
     await page.goto(SITE + "/pages/compare.html", { waitUntil: "domcontentloaded" });
     await page.locator("#toolOne").waitFor();
