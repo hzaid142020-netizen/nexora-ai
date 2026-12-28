@@ -2,19 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nexora-ai-inky-three.vercel.app/</loc></url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/about.html</loc></url>
-  <url><loc>https://nexora-ai-inky-three.vercel.app/pages/ai-glossary.html</loc></url>
+    <url>
+    <loc>https://nexora-ai-inky-three.vercel.app/pages/ai-glossary.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/ai-testing-lab.html</loc></url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/affiliate-disclosure.html</loc></url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/best-ai-tools-for-developers.html</loc></url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/best-ai-tools-for-small-businesses.html</loc></url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/best-ai-tools-for-students.html</loc></url>
-  <url><loc>https://nexora-ai-inky-three.vercel.app/pages/budget-planner.html</loc></url>
+    <url>
+    <loc>https://nexora-ai-inky-three.vercel.app/pages/budget-planner.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/compare.html</loc></url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/contact.html</loc></url>
-  <url><loc>https://nexora-ai-inky-three.vercel.app/pages/guides.html</loc></url>
-  <url><loc>https://nexora-ai-inky-three.vercel.app/pages/how-to-choose-ai-tools.html</loc></url>
+    <url>
+    <loc>https://nexora-ai-inky-three.vercel.app/pages/guides.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+    <url>
+    <loc>https://nexora-ai-inky-three.vercel.app/pages/how-to-choose-ai-tools.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/privacy.html</loc></url>
-  <url><loc>https://nexora-ai-inky-three.vercel.app/pages/start-here.html</loc></url>
+    <url>
+    <loc>https://nexora-ai-inky-three.vercel.app/pages/start-here.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/submit.html</loc></url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/terms.html</loc></url>
   <url><loc>https://nexora-ai-inky-three.vercel.app/pages/research-standards.html</loc></url>
