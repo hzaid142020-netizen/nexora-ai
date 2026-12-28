@@ -41,6 +41,10 @@ select{width:100%;padding:14px;background:#080f1c;color:white;border:1px solid v
 .notice{margin-top:24px;padding:17px;border:1px solid #69552a;background:#292213;border-radius:12px;color:#e8d49c;line-height:1.7;font-size:13px}
 .research{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6}.matrix-wrap{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;overflow:hidden}.matrix-wrap h2{margin:0 0 6px;font-size:22px}.matrix-wrap>p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.6}.matrix-scroll{overflow-x:auto}table.matrix{width:100%;border-collapse:collapse;min-width:560px}table.matrix th,table.matrix td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px;line-height:1.6}table.matrix thead th{color:var(--green);font-size:12px;letter-spacing:.6px}table.matrix tbody th{width:22%;color:#dce5f4;font-weight:700}table.matrix td{color:var(--muted)}.selector-actions{display:flex;justify-content:center;margin-top:14px}.swap-btn{border:1px solid var(--line);background:#202c40;color:white;padding:10px 16px;border-radius:9px;font-weight:700;cursor:pointer}.swap-btn:hover{border-color:var(--green)}.same-tool-note{color:var(--amber);font-size:12px;text-align:center;margin:10px 0 0;min-height:18px}.matrix-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#12392f;color:#6ef0bf;font-size:11px}.matrix-status.pending{background:#3b3018;color:#f5d58a}
 footer{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+/* Reserve space for the dynamically rendered comparison cards and matrix to reduce layout shift. */
+.comparison{min-height:620px;align-items:start}.comparison>.tool-card{min-height:620px}.matrix-wrap{min-height:540px}
+@media(max-width:680px){.comparison{min-height:1240px}.comparison>.tool-card{min-height:600px}.matrix-wrap{min-height:520px}}
+
 @media(max-width:680px){.selectors,.comparison{grid-template-columns:1fr}main{margin:35px auto}.description{min-height:0}}
 </style>
 </head>
