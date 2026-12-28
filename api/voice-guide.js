@@ -2,7 +2,7 @@
 const WINDOW_MS = 60000;
 const MAX_REQUESTS_PER_WINDOW = 6;
 const MAX_MESSAGE_CHARS = 1800;
-const requestWindows = new Map();
+const requestWindows = new Map();\nmodule.exports.config = { api: { bodyParser: { sizeLimit: "4kb" } } };
 
 function send(res, status, payload) {
   res.statusCode = status;
