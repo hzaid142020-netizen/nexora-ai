@@ -10,7 +10,7 @@ const checked = [];
   const sitemapResponse = await page.request.get(SITE + "/sitemap.xml");
   if (!sitemapResponse.ok()) throw new Error("Sitemap request failed: HTTP " + sitemapResponse.status());
   const xml = await sitemapResponse.text();
-  const urls = [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map(match => match[1].trim());
+  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1].trim());
   if (!urls.length) throw new Error("No URLs found in sitemap");
   for (const url of urls) {
     const pageErrors = [];
