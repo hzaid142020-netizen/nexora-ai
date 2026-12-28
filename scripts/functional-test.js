@@ -87,6 +87,7 @@ async function run(name, fn) {
 
   await run("Budget Planner calculations, add row and clear prices", async () => {
     await page.goto(SITE + "/pages/budget-planner.html", { waitUntil: "domcontentloaded" });
+    await page.locator("#clear").click();
     const prices = page.locator('#rows input[type="number"]');
     await prices.nth(0).fill("1000");
     await prices.nth(1).fill("2000");
