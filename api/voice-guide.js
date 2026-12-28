@@ -2,8 +2,7 @@
 const WINDOW_MS = 60000;
 const MAX_REQUESTS_PER_WINDOW = 6;
 const MAX_MESSAGE_CHARS = 1800;
-const requestWindows = new Map();\nmodule.exports.config = { api: { bodyParser: { sizeLimit: "4kb" } } };
-
+const requestWindows = new Map();\n
 function send(res, status, payload) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -95,3 +94,5 @@ module.exports = async function handler(req, res) {
     return send(res, 502, { error: "The AI service is temporarily unavailable." });
   }
 };
+
+module.exports.config = { api: { bodyParser: { sizeLimit: "4kb" } } };
