@@ -153,6 +153,30 @@ function auditLocalReferences() {
 }
 auditLocalReferences();
 
+// Verify deployment-level security headers are present in Vercel configuration.
+const vercelConfigPath = path.join(ROOT, "vercel.json");
+if (!fs.existsSync(vercelConfigPath)) {
+  errors.push("Missing vercel.json security-header configuration");
+} else {
+  try {
+    const config = JSON.parse(readText(vercelConfigPath));
+    const allHeaders = (config.headers || []).flatMap(rule => rule.headers || []);
+    const requiredHeaders = [
+      "X-Content-Type-Options",
+      "Referrer-Policy",
+      "X-Frame-Options",
+      "Permissions-Policy"
+    ];
+    for (const name of requiredHeaders) {
+      if (!allHeaders.some(header => String(header.key).toLowerCase() === name.toLowerCase() && String(header.value || "").trim())) {
+        errors.push("Missing or empty Vercel security header: " + name);
+      }
+    }
+  } catch (_) {
+    errors.push("vercel.json is not valid JSON");
+  }
+}
+
 console.log("NEXORA AI — READ-ONLY SITE AUDIT");
 console.log("Tool pages checked: " + tools.length);
 console.log("Content pages checked: " + (pageFiles.length + 1));
