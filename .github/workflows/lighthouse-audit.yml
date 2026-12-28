@@ -121,7 +121,7 @@ jobs:
           const header = '| Report | Performance | Accessibility | Best Practices | SEO | LCP (ms) | CLS | TBT (ms) | FCP (ms) |';
           const rule = '|---|---:|---:|---:|---:|---:|---:|---:|---:|';
           const body = rows.map(r => `| ${r.report} | ${r.performance} | ${r.accessibility} | ${r.bestPractices} | ${r.seo} | ${r.lcp} | ${r.cls} | ${r.tbt} | ${r.fcp} |`).join('\n');
-          const issueBody = failedAudits.slice(0, 30).map(x => `| ${x.report} | ${x.title.replace(/\\|/g, '/') } | ${x.savings.replace(/\\|/g, '/') } |`).join('\n');
+          const issueBody = failedAudits.slice(0, 30).map(x => `| ${x.report} | ${x.title.replace(/\|/g, '/') } | ${x.savings.replace(/\|/g, '/') } |`).join('\n');
           const markdown = [
             '# Nexora AI Lighthouse Results',
             '',
