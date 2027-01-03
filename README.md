@@ -17,8 +17,8 @@ A responsive HTML, CSS and vanilla JavaScript AI tools directory.
 - `favicon.svg`, `assets/og-cover.svg` — brand assets
 
 ## Customize before publishing
-- Replace `https://YOUR-DOMAIN.com/` in `index.html` with your real domain.
-- Replace `hello@YOUR-DOMAIN.com` in `pages/contact.html` and `pages/submit.html`.
+- Replace `https://nexora-ai-inky-three.vercel.app/` in `index.html` with your real domain.
+- Replace `hello@nexora-ai-inky-three.vercel.app` in `pages/contact.html` and `pages/submit.html`.
 - Update `sitemap.xml` with your real domain.
 - Review privacy and terms pages for your actual hosting, analytics, advertising and legal setup.
 - Verify each tool's official URL, availability, features and pricing before publishing.
